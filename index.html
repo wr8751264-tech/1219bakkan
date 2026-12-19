@@ -1,0 +1,3780 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>生活中的太魯閣語：Alang 單字探索小站</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Sticker style tokens */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --secondary-container: #eadcf8;
+      --tertiary: #0096cc;
+      --tertiary-container: #d8f3fc;
+      --error: #c53030;
+      --on-error: #ffffff;
+      --error-container: #fde8e8;
+      --on-error-container: #8f1d1d;
+
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Fonts (Noto Sans TC first for zh-TW + DM Sans for Truku/Latin) */
+      --font-headline: 'Noto Sans TC', 'DM Sans', sans-serif;
+      --font-body: 'Noto Sans TC', 'DM Sans', sans-serif;
+      --font-label: 'Noto Sans TC', 'DM Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-grape-deep: 0 10px 28px rgb(124 82 170 / 0.3);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --shadow-sky-deep: 0 10px 28px rgb(0 150 204 / 0.3);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* 3. Shared semantic, scale, spacing & motion tokens */
+      --positive: #197246;
+      --on-positive: #ffffff;
+      --positive-container: #ddf6e8;
+      --on-positive-container: #114c2e;
+      --warning: #a84d00;
+      --warning-container: #fff0db;
+      --on-warning-container: #632d00;
+      --focus: #c2207f;
+
+      /* Illustration palette tokens (for custom SVG drawings) */
+      --illus-cream: #fffaf0;
+      --illus-white: #ffffff;
+      --illus-warm-gray: #e8dce4;
+      --illus-outline: #2e1a28;
+      --illus-yellow: #ffd23f;
+      --illus-yellow-dark: #d99b00;
+      --illus-water: #56c2eb;
+      --illus-water-light: #baeafa;
+      --illus-purple-skin: #a83c72;
+      --illus-orange-flesh: #ff9a3c;
+      --illus-skin: #f7cbb2;
+      --illus-skin-shade: #e6ad8f;
+      --illus-cheek: #f58ca8;
+      --illus-hair-dark: #3a2634;
+      --illus-hair-silver: #cfd4da;
+      --illus-green: #2b8a5c;
+      --illus-red: #d9385a;
+      --illus-brown: #9c623e;
+      --illus-brown-light: #c88d65;
+      --illus-bowl: #7c52aa;
+
+      /* Type scale (Focused Tool with >=16px body for young learners) */
+      --display-size: clamp(1.75rem, 1.35rem + 1.5vw, 2.5rem);
+      --headline-size: clamp(1.375rem, 1.15rem + 0.7vw, 1.75rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.35vw, 1.3125rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.8125rem, 0.78rem + 0.15vw, 0.875rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Skip link */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: var(--space-sm);
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-weight: 700;
+      z-index: 1000;
+      text-decoration: none;
+    }
+    .skip-link:focus {
+      left: var(--space-md);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Layout container */
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero panel */
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .hero-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      margin-bottom: var(--space-sm);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      letter-spacing: 0;
+    }
+
+    .badge-grape {
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+
+    .badge-sky {
+      background: var(--tertiary-container);
+      color: var(--on-surface);
+    }
+
+    .badge-positive {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+
+    .badge-error {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .display em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .hero-desc {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    .hero-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      margin-top: var(--space-md);
+    }
+
+    /* Progress Summary Card inside Hero */
+    .progress-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-sky);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .progress-title {
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0;
+    }
+
+    .progress-pct {
+      font-weight: 900;
+      font-size: 1.5rem;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 16px;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      padding: 3px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+      min-width: 8px;
+    }
+
+    .progress-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .stat-mini {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      text-align: center;
+    }
+
+    .stat-mini-val {
+      display: block;
+      font-weight: 900;
+      font-size: 1.25rem;
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-mini-lbl {
+      display: block;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    /* Buttons (pills everywhere, >=44x44px touch targets) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      min-width: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 2px solid transparent;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) { transform: var(--pop-scale); }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) {
+      box-shadow: var(--shadow-pink-deep);
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      box-shadow: var(--shadow-grape-deep);
+    }
+
+    .btn-soft {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline);
+      box-shadow: var(--shadow-sky);
+    }
+    .btn-soft:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .btn-quiet {
+      background: transparent;
+      color: var(--primary);
+      border-color: var(--outline-variant);
+    }
+    .btn-quiet:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .btn-positive {
+      background: var(--positive);
+      color: var(--on-positive);
+      box-shadow: var(--shadow-sky);
+    }
+
+    /* Station Navigation Strip */
+    .station-nav {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .station-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 2px;
+      min-height: 60px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      text-align: left;
+      box-shadow: var(--shadow-grape);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .station-tab:hover { transform: var(--lift); }
+    .station-tab[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink-deep);
+    }
+    .station-tab[aria-selected="true"] .station-sub {
+      color: var(--on-primary);
+      opacity: 0.92;
+    }
+
+    .station-kicker {
+      font-size: var(--label-size);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      gap: var(--space-xs);
+    }
+
+    .station-name {
+      font-weight: 800;
+      font-size: var(--body-size);
+      line-height: 1.25;
+    }
+
+    .station-sub {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Section Headings & Cards */
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .section-desc {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+    }
+    .card-sky { box-shadow: var(--shadow-sky); }
+    .card-grape { box-shadow: var(--shadow-grape); }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .card-grid > .card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .card-grid > .card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+
+    /* Feedback Banner (Color + Symbol + Text) */
+    .feedback-box {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      margin-top: var(--space-md);
+      font-weight: 700;
+      border: 2px solid transparent;
+    }
+    .feedback-box.is-positive {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+      border-color: var(--positive);
+    }
+    .feedback-box.is-error {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border-color: var(--error);
+    }
+    .feedback-box.is-warning {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+      border-color: var(--warning);
+    }
+    .feedback-symbol {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: var(--rounded-full);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.125rem;
+    }
+    .is-positive .feedback-symbol {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+    .is-error .feedback-symbol {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .is-warning .feedback-symbol {
+      background: var(--warning);
+      color: var(--on-primary);
+    }
+
+    /* Station 1: Theater & Flash Reaction */
+    .scene-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .chip-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-micro);
+    }
+    .chip-btn:hover { transform: var(--pop-scale); }
+    .chip-btn[aria-pressed="true"] {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+      box-shadow: var(--shadow-grape);
+    }
+
+    .theater-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .scene-visual-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      justify-items: center;
+      text-align: center;
+    }
+
+    .dialogue-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .dialogue-bubble {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .dialogue-bubble.is-reply {
+      background: var(--tertiary-container);
+    }
+
+    .dialogue-role {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .truku-sentence {
+      font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      font-weight: 800;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .zh-translation {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    .flash-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .choice-card {
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 64px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      text-align: center;
+      font-weight: 700;
+      box-shadow: var(--shadow-grape);
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short);
+    }
+    .choice-card:hover:not(:disabled) {
+      transform: var(--lift);
+      box-shadow: var(--shadow-pink-deep);
+    }
+    .choice-card.is-selected {
+      border-color: var(--primary);
+      background: var(--surface-container);
+      box-shadow: var(--shadow-pink-deep);
+    }
+    .choice-card.is-correct {
+      border-color: var(--positive);
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+    .choice-card.is-wrong {
+      border-color: var(--error);
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    /* Station 2: 12 Words Treasure Grid */
+    .word-card {
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+      position: relative;
+      border: 2px solid transparent;
+    }
+    .word-card.is-found {
+      border-color: var(--positive);
+    }
+
+    .word-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .word-illus-wrap {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 132px;
+    }
+
+    .word-truku {
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+    .word-truku mark {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--space-xs);
+      padding: 0 3px;
+    }
+
+    .word-zh {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--secondary);
+      margin: 0;
+    }
+
+    .word-meta {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .word-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Station 3: Dual Games */
+    .game-mode-switch {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .game-arena {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .picture-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .match-columns {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+
+    .match-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .race-board {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+
+    .race-team {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .race-team.team-a { box-shadow: var(--shadow-sky); }
+    .race-team.team-b { box-shadow: var(--shadow-pink); }
+
+    /* Station 4: Circle-It Listening Quiz (No text hints!) */
+    .quiz-stage {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .audio-prompt-panel {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--space-md);
+    }
+
+    .quiz-pic-btn {
+      position: relative;
+      background: var(--surface-container-low);
+      border: 3px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 165px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      box-shadow: var(--shadow-grape);
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short);
+    }
+    .quiz-pic-btn:hover:not(:disabled) {
+      transform: var(--lift);
+      box-shadow: var(--shadow-pink-deep);
+    }
+    .quiz-pic-btn.is-circled {
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink-deep);
+    }
+    .quiz-pic-btn.is-correct {
+      border-color: var(--positive);
+      background: var(--positive-container);
+    }
+    .quiz-pic-btn.is-wrong {
+      border-color: var(--error);
+      background: var(--error-container);
+    }
+
+    .circle-ring {
+      position: absolute;
+      inset: 8px;
+      border: 4px dashed var(--primary);
+      border-radius: var(--rounded-full);
+      pointer-events: none;
+    }
+
+    /* Completion & Rubric */
+    .rubric-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 var(--space-sm);
+    }
+    .rubric-table th, .rubric-table td {
+      padding: var(--space-md);
+      text-align: left;
+      vertical-align: top;
+    }
+    .rubric-table thead th {
+      background: var(--surface-container);
+      font-weight: 700;
+      font-size: var(--label-size);
+    }
+    .rubric-table thead th:first-child { border-radius: var(--rounded) 0 0 var(--rounded); }
+    .rubric-table thead th:last-child { border-radius: 0 var(--rounded) var(--rounded) 0; }
+    .rubric-row {
+      background: var(--surface-container-low);
+      box-shadow: var(--shadow-grape);
+    }
+    .rubric-row.is-current {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+    .rubric-row td:first-child { border-radius: var(--rounded) 0 0 var(--rounded); font-weight: 800; }
+    .rubric-row td:last-child { border-radius: 0 var(--rounded) var(--rounded) 0; }
+
+    .self-check-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .self-check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      background: var(--surface-container);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      cursor: pointer;
+      min-height: 56px;
+      font-weight: 600;
+      text-align: left;
+      width: 100%;
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+    .self-check-item:hover { transform: var(--pop-scale); }
+    .self-check-item[aria-checked="true"] {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-positive-container);
+    }
+
+    .check-box-visual {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container-low);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      margin-top: 2px;
+    }
+    .self-check-item[aria-checked="true"] .check-box-visual {
+      background: var(--positive);
+      border-color: var(--positive);
+      color: var(--on-positive);
+    }
+
+    /* Global Word Review Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgb(46 26 40 / 0.45);
+      z-index: 900;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .drawer-backdrop[hidden] { display: none; }
+
+    .drawer-panel {
+      background: var(--background);
+      width: min(560px, 100%);
+      height: 100%;
+      overflow-y: auto;
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-pink-deep);
+      display: grid;
+      gap: var(--space-lg);
+      align-content: start;
+    }
+
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: 2px solid var(--outline-variant);
+    }
+
+    .flashcard-stage {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-md);
+      justify-items: center;
+      text-align: center;
+    }
+
+    /* Footer & Station Pager */
+    .station-pager {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+      padding-top: var(--space-lg);
+      border-top: 2px solid var(--outline-variant);
+    }
+
+    .source-footer {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .hero-top { grid-template-columns: 1fr; }
+      .station-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .theater-grid { grid-template-columns: 1fr; }
+      .match-columns { grid-template-columns: 1fr; }
+      .race-board { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-sm); gap: var(--space-md); }
+      .hero-panel { padding: var(--space-lg); }
+      .station-nav { grid-template-columns: 1fr; }
+      .progress-stats { grid-template-columns: 1fr; }
+      .rubric-table, .rubric-table thead, .rubric-table tbody, .rubric-table th, .rubric-table td, .rubric-table tr {
+        display: block;
+      }
+      .rubric-table thead { display: none; }
+      .rubric-row { padding: var(--space-sm); margin-bottom: var(--space-sm); border-radius: var(--rounded); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-workspace" class="skip-link">跳至主要學習區</a>
+
+  <div class="page-grid">
+    <!-- Hero Header -->
+    <header class="hero-panel">
+      <div class="hero-top">
+        <div>
+          <div class="kicker-row">
+            <span class="badge">80 分鐘小組合作</span>
+            <span class="badge badge-grape">國小低中年級適用</span>
+            <span class="badge badge-sky">免登入・不蒐集個資</span>
+          </div>
+          <h1 class="display">生活中的太魯閣語：<em>Alang</em> 單字探索小站</h1>
+          <p class="hero-desc">
+            歡迎來到太魯閣語探索小站！請 3 至 4 位夥伴圍在一起，透過「聽」與「說」闖關四個學習站點：先演練生活問候與身體需求，再尋寶 12 個生活單詞、挑戰雙重互動遊戲，最後完成無文字提示「圈圈看」聽音辨詞測驗！
+          </p>
+          <div class="hero-tools">
+            <button type="button" class="btn btn-primary" id="btn-open-review" onclick="openReviewDrawer()">
+              <i data-lucide="layers" aria-hidden="true"></i>
+              <span>開啟全域單詞複習卡 (12 詞)</span>
+            </button>
+            <button type="button" class="btn btn-soft" id="btn-toggle-sound" aria-pressed="true" onclick="toggleSound()">
+              <i data-lucide="volume-2" aria-hidden="true"></i>
+              <span id="sound-label">音效與語音：開啟</span>
+            </button>
+            <button type="button" class="btn btn-soft" id="btn-toggle-leader" aria-pressed="false" onclick="toggleLeaderMode()">
+              <i data-lucide="megaphone" aria-hidden="true"></i>
+              <span id="leader-label">小老師念讀提示：關閉</span>
+            </button>
+            <button type="button" class="btn btn-quiet" id="btn-reset-all" onclick="handleResetAll(this)">
+              <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+              <span>重設探索進度</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Learning Progress Card -->
+        <section class="progress-card" aria-label="小組學習進度總覽">
+          <div class="progress-head">
+            <h2 class="progress-title">小組探索進度</h2>
+            <span class="progress-pct" id="overall-pct">0%</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="overall-progress-bar">
+            <div class="progress-fill" id="overall-progress-fill" style="width: 6%;"></div>
+          </div>
+          <div class="progress-stats">
+            <div class="stat-mini">
+              <span class="stat-mini-val" id="stat-words">0 / 12</span>
+              <span class="stat-mini-lbl">尋寶單詞</span>
+            </div>
+            <div class="stat-mini">
+              <span class="stat-mini-val" id="stat-stations">0 / 4</span>
+              <span class="stat-mini-lbl">過關站點</span>
+            </div>
+            <div class="stat-mini">
+              <span class="stat-mini-val" id="stat-quiz">未測驗</span>
+              <span class="stat-mini-lbl">圈圈看成績</span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </header>
+
+    <!-- Station Navigation -->
+    <nav class="station-nav" aria-label="學習站點切換" role="tablist">
+      <button type="button" class="station-tab" role="tab" id="tab-1" aria-selected="true" onclick="switchStation(1)">
+        <span class="station-kicker"><span>站點 1</span><span id="badge-st-1">進行中</span></span>
+        <span class="station-name">生活小劇場</span>
+        <span class="station-sub">問候・需求・快閃反應</span>
+      </button>
+      <button type="button" class="station-tab" role="tab" id="tab-2" aria-selected="false" onclick="switchStation(2)">
+        <span class="station-kicker"><span>站點 2</span><span id="badge-st-2">待探索</span></span>
+        <span class="station-name">12 單詞尋寶圖鑑</span>
+        <span class="station-sub">飲食・稱謂・身體動物</span>
+      </button>
+      <button type="button" class="station-tab" role="tab" id="tab-3" aria-selected="false" onclick="switchStation(3)">
+        <span class="station-kicker"><span>站點 3</span><span id="badge-st-3">待挑戰</span></span>
+        <span class="station-name">雙重辨詞互動遊戲</span>
+        <span class="station-sub">老師說指一指・拍拍樂</span>
+      </button>
+      <button type="button" class="station-tab" role="tab" id="tab-4" aria-selected="false" onclick="switchStation(4)">
+        <span class="station-kicker"><span>站點 4</span><span id="badge-st-4">待測驗</span></span>
+        <span class="station-name">圈圈看聽音測驗</span>
+        <span class="station-sub">8 題圈圖＋加分題</span>
+      </button>
+      <button type="button" class="station-tab" role="tab" id="tab-5" aria-selected="false" onclick="switchStation(5)">
+        <span class="station-kicker"><span>完成頁</span><span id="badge-st-5">總結</span></span>
+        <span class="station-name">學習成果與自評</span>
+        <span class="station-sub">評量規準・3 題自評</span>
+      </button>
+    </nav>
+
+    <!-- Live Announcement Region for Accessibility -->
+    <div id="live-announcer" class="sr-only" aria-live="polite"></div>
+
+    <!-- Main Dynamic Workspace -->
+    <main id="main-workspace" tabindex="-1">
+      <div id="station-container" role="tabpanel" aria-labelledby="tab-1"></div>
+    </main>
+
+    <!-- Footer Source Attribution -->
+    <footer class="source-footer">
+      <strong>教材與課程依據：</strong>
+      <span>1. 《原住民族語初級教材－生活會話篇（上）太魯閣語》（第 1 課、第 2 課、第 3 課、第 9 課、第 10 課），財團法人原住民族語言研究發展基金會、臺北市立大學設計製作。</span>
+      <span>2. 《原住民族語基礎教材－太魯閣語 字母篇 教師手冊》（01 a、02 e、03 i、05 ow、06 b、14 m、18 q、19 r 等課次）。</span>
+      <span>3. 12 年國教素養導向教學方案（太魯閣語國小二年級單元：生活中的太魯閣語——日常問候、飲食需求與生活單詞大挑戰）。書寫符號依原住民族委員會公告修正之「原住民族語言書寫系統」書寫。</span>
+    </footer>
+  </div>
+
+  <!-- Global Word Review Card Drawer -->
+  <div id="review-drawer-backdrop" class="drawer-backdrop" hidden onclick="handleBackdropClick(event)">
+    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div class="drawer-header">
+        <div>
+          <span class="badge badge-grape">全域工具</span>
+          <h2 id="drawer-title" class="section-title" style="margin-top: var(--space-xs);">單詞複習卡</h2>
+        </div>
+        <button type="button" class="btn btn-soft" id="btn-close-review" onclick="closeReviewDrawer()" aria-label="關閉單詞複習卡">
+          <i data-lucide="x" aria-hidden="true"></i>
+          <span>關閉</span>
+        </button>
+      </div>
+
+      <div id="drawer-quiz-notice" class="feedback-box is-warning" hidden>
+        <span class="feedback-symbol" aria-hidden="true">!</span>
+        <span>目前正在進行「圈圈看」測驗，建議先憑聽力作答後，再打開複習卡對照喔！</span>
+      </div>
+
+      <div class="kicker-row">
+        <button type="button" class="chip-btn" id="drawer-mode-flip" aria-pressed="true" onclick="setDrawerMode('flip')">翻卡練習</button>
+        <button type="button" class="chip-btn" id="drawer-mode-list" aria-pressed="false" onclick="setDrawerMode('list')">12 詞總覽</button>
+        <button type="button" class="chip-btn" id="drawer-mode-starred" aria-pressed="false" onclick="setDrawerMode('starred')">⭐ 待加強 (<span id="starred-count">0</span>)</button>
+      </div>
+
+      <div id="drawer-body"></div>
+    </aside>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. GROUNDED CURRICULUM DATA (All strings in backtick literals)
+    // =========================================================================
+    const WORDS = [
+      {
+        id: `idaw`,
+        truku: `idaw`,
+        syllables: `i-daw`,
+        phonetic: `ee-dow`,
+        zh: `白米飯`,
+        category: `food`,
+        categoryLabel: `食物與飲食`,
+        letterLesson: `03 i`,
+        letterTarget: `i`,
+        letterPos: `字首`,
+        exampleTruku: `Hpuya ku idaw han.`,
+        exampleZh: `我來煮飯。`,
+        alt: `白色碗裡裝著滿滿熱騰騰白米飯與一雙木筷的插圖`
+      },
+      {
+        id: `blbul`,
+        truku: `blbul`,
+        syllables: `bl-bul`,
+        phonetic: `bul-bool`,
+        zh: `香蕉`,
+        category: `food`,
+        categoryLabel: `食物與飲食`,
+        letterLesson: `第 3 課會話`,
+        letterTarget: `b`,
+        letterPos: `字首與字中`,
+        exampleTruku: `Niqan cih blbul ka hini.`,
+        exampleZh: `這裡有一些香蕉。`,
+        alt: `一串三根黃色彎彎成熟香蕉的插圖`
+      },
+      {
+        id: `qsiya`,
+        truku: `qsiya`,
+        syllables: `q-si-ya`,
+        phonetic: `kuh-see-yah`,
+        zh: `水`,
+        category: `food`,
+        categoryLabel: `食物與飲食`,
+        letterLesson: `18 q`,
+        letterTarget: `q`,
+        letterPos: `字首`,
+        exampleTruku: `Nii ka qsiya, mahi han!`,
+        exampleZh: `這裡有水，拿去喝！`,
+        alt: `透明杯子裝著清涼水波與兩滴小水珠的插圖`
+      },
+      {
+        id: `bunga`,
+        truku: `bunga`,
+        syllables: `bu-nga`,
+        phonetic: `boo-ngah`,
+        zh: `地瓜`,
+        category: `food`,
+        categoryLabel: `食物與飲食`,
+        letterLesson: `01 a`,
+        letterTarget: `a`,
+        letterPos: `字尾`,
+        exampleTruku: `Mkan ku bunga.`,
+        exampleZh: `我吃地瓜。`,
+        alt: `紫色外皮地瓜與切開橘黃色地瓜肉的插圖`
+      },
+      {
+        id: `mkan`,
+        truku: `mkan`,
+        syllables: `m-kan`,
+        phonetic: `muh-kahn`,
+        zh: `吃`,
+        category: `food`,
+        categoryLabel: `食物與飲食`,
+        letterLesson: `14 m`,
+        letterTarget: `m`,
+        letterPos: `字首`,
+        exampleTruku: `Meuray ku bi, mkmkan ku.`,
+        exampleZh: `我好餓，想要吃東西。`,
+        alt: `開心微笑的小朋友拿著飯碗準備吃飯的插圖`
+      },
+      {
+        id: `baki`,
+        truku: `baki`,
+        syllables: `ba-ki`,
+        phonetic: `bah-kee`,
+        zh: `祖父`,
+        category: `people`,
+        categoryLabel: `人物稱謂`,
+        letterLesson: `01 a`,
+        letterTarget: `a`,
+        letterPos: `字中`,
+        exampleTruku: `Tai saw embiyax hiyi na ka baki.`,
+        exampleZh: `希望祖父身體健康。`,
+        alt: `滿頭銀白頭髮、微笑慈祥的太魯閣族祖父人物插圖`
+      },
+      {
+        id: `bubu`,
+        truku: `bubu`,
+        syllables: `bu-bu`,
+        phonetic: `boo-boo`,
+        zh: `母親`,
+        category: `people`,
+        categoryLabel: `人物稱謂`,
+        letterLesson: `06 b`,
+        letterTarget: `b`,
+        letterPos: `字首與字中`,
+        exampleTruku: `Mha ku alang mu, qmita tama mu ni bubu mu.`,
+        exampleZh: `我要回部落探望父母。`,
+        alt: `穿著傳統織紋服飾、面帶溫暖微笑的母親人物插圖`
+      },
+      {
+        id: `emptgsa`,
+        truku: `emptgsa`,
+        syllables: `emp-tg-sa`,
+        phonetic: `um-puh-tug-sah`,
+        zh: `老師`,
+        category: `people`,
+        categoryLabel: `人物稱謂`,
+        letterLesson: `02 e`,
+        letterTarget: `e`,
+        letterPos: `字首`,
+        exampleTruku: `Emptgsa ku ka yaku, ga ku tmgsa kari Truku.`,
+        exampleZh: `我是老師，在教太魯閣語。`,
+        alt: `站在綠色黑板旁、拿著書本親切教學的老師插圖`
+      },
+      {
+        id: `dowriq`,
+        truku: `dowriq`,
+        syllables: `dow-riq`,
+        phonetic: `dow-reek`,
+        zh: `眼睛`,
+        category: `body_animal`,
+        categoryLabel: `身體部位與動物`,
+        letterLesson: `05 ow`,
+        letterTarget: `ow`,
+        letterPos: `字中`,
+        exampleTruku: `Qmita ka dowriq.`,
+        exampleZh: `眼睛用來觀看。`,
+        alt: `一雙明亮有神、帶著睫毛與眉毛的大眼睛插圖`
+      },
+      {
+        id: `muhing`,
+        truku: `muhing`,
+        syllables: `mu-hing`,
+        phonetic: `moo-hing`,
+        zh: `鼻子`,
+        category: `body_animal`,
+        categoryLabel: `身體部位與動物`,
+        letterLesson: `03 i`,
+        letterTarget: `i`,
+        letterPos: `字中`,
+        exampleTruku: `Nii o muhing mu.`,
+        exampleZh: `這是我的鼻子。`,
+        alt: `正面可愛臉龐中央特別標示出鼻子的插圖`
+      },
+      {
+        id: `birat`,
+        truku: `birat`,
+        syllables: `bi-rat`,
+        phonetic: `bee-raht`,
+        zh: `耳朵`,
+        category: `body_animal`,
+        categoryLabel: `身體部位與動物`,
+        letterLesson: `19 r`,
+        letterTarget: `r`,
+        letterPos: `字中`,
+        exampleTruku: `Bhangan ka kari.`,
+        exampleZh: `耳朵用來聽見話語。`,
+        alt: `一隻清晰畫出耳廓與小音波的耳朵插圖`
+      },
+      {
+        id: `huling`,
+        truku: `huling`,
+        syllables: `hu-ling`,
+        phonetic: `hoo-ling`,
+        zh: `狗`,
+        category: `body_animal`,
+        categoryLabel: `身體部位與動物`,
+        letterLesson: `03 i`,
+        letterTarget: `i`,
+        letterPos: `字中`,
+        exampleTruku: `Suyang bi ka huling nii.`,
+        exampleZh: `這隻小狗好可愛。`,
+        alt: `坐著搖尾巴、垂耳朵的棕色可愛小狗插圖`
+      }
+    ];
+
+    const DIALOGUES = [
+      {
+        id: `greet`,
+        title: `早安問候`,
+        badge: `第 1 課・部落問候`,
+        gesture: `動作建議：微笑揮手點點頭`,
+        sceneId: `scene_greet`,
+        sceneAlt: `清晨陽光灑落山林與部落屋舍的問候情境插圖`,
+        lines: [
+          {
+            speaker: `夥伴 A（詢問）`,
+            isReply: false,
+            truku: `Krbuan, mha su inu?`,
+            phonetic: `kuh-boo-ahn, muh-hah soo ee-noo`,
+            zh: `早安，你要去哪裡？`
+          },
+          {
+            speaker: `夥伴 B（回答）`,
+            isReply: true,
+            truku: `Mha ku alang mu, qmita tama mu ni bubu mu.`,
+            phonetic: `muh-hah koo ah-lahng moo, kuh-mee-tah tah-mah moo nee boo-boo moo`,
+            zh: `我要回部落探望父母。`
+          }
+        ],
+        tip: `「alang」是部落，「tama」是爸爸，「bubu」是媽媽。出門遇見親友，先說一聲 Krbuan（早安）喔！`
+      },
+      {
+        id: `thanks`,
+        title: `祝福與道謝`,
+        badge: `第 1、10 課・禮貌互動`,
+        gesture: `動作建議：雙手比讚並微笑道謝`,
+        sceneId: `scene_thanks`,
+        sceneAlt: `充滿愛心與歡慶氛圍的生日祝福與道謝插圖`,
+        lines: [
+          {
+            speaker: `夥伴 A（祝福）`,
+            isReply: false,
+            truku: `Mqaras pncingan su!`,
+            phonetic: `muh-kah-rahs pun-tsee-ngahn soo`,
+            zh: `祝你生日快樂！`
+          },
+          {
+            speaker: `夥伴 B（道謝）`,
+            isReply: true,
+            truku: `Mhuway su balay!`,
+            phonetic: `muh-hoo-way soo bah-lye`,
+            zh: `非常謝謝你！`
+          }
+        ],
+        tip: `接受別人的幫助或祝福時，一定要大聲說「Mhuway su balay!」（非常謝謝你！）`
+      },
+      {
+        id: `hungry`,
+        title: `肚子好餓`,
+        badge: `第 3 課・飲食需求`,
+        gesture: `動作建議：雙手摸肚子做出肚子餓的表情`,
+        sceneId: `scene_hungry`,
+        sceneAlt: `摸著肚子表達飢餓並分享香蕉的插圖`,
+        lines: [
+          {
+            speaker: `夥伴 A（摸肚子）`,
+            isReply: false,
+            truku: `Meuray ku bi, niqan uqun hug?`,
+            phonetic: `meh-oo-rye koo bee, nee-kahn oo-koon hoog`,
+            zh: `我的肚子好餓，有東西可以吃嗎？`
+          },
+          {
+            speaker: `夥伴 B（遞食物）`,
+            isReply: true,
+            truku: `Niqan cih blbul ka hini.`,
+            phonetic: `nee-kahn tseeh bul-bool kah hee-nee`,
+            zh: `這裡有一些香蕉。`
+          }
+        ],
+        tip: `學會分享部落裡的美食！如果桌上有白米飯，也可以說「idaw」；有地瓜可以說「bunga」。`
+      },
+      {
+        id: `tired`,
+        title: `有點累了`,
+        badge: `第 3 課・休息需求`,
+        gesture: `動作建議：雙手向上伸懶腰，走累了想坐下`,
+        sceneId: `scene_tired`,
+        sceneAlt: `伸懶腰休息並指向座椅的情境插圖`,
+        lines: [
+          {
+            speaker: `夥伴 A（伸懶腰）`,
+            isReply: false,
+            truku: `Meuwit ku balay, sangay ku han.`,
+            phonetic: `meh-oo-weet koo bah-lye, sah-ngye koo hahn`,
+            zh: `我有點累，需要休息。`
+          },
+          {
+            speaker: `夥伴 B（讓座）`,
+            isReply: true,
+            truku: `Gaga ka tleengan, tluung cih hi han!`,
+            phonetic: `gah-gah kah tuh-leh-ngahn, tuh-loong tseeh hee hahn`,
+            zh: `那邊有張椅子，你去坐一下吧！`
+          }
+        ],
+        tip: `看見同學走累了，主動請他坐下來休息，是部落互助的好禮儀！`
+      },
+      {
+        id: `hot`,
+        title: `太陽好熱`,
+        badge: `第 3 課・喝水需求`,
+        gesture: `動作建議：用手擦額頭上的汗水`,
+        sceneId: `scene_hot`,
+        sceneAlt: `大太陽下擦汗並遞上一杯涼水的情境插圖`,
+        lines: [
+          {
+            speaker: `夥伴 A（擦汗）`,
+            isReply: false,
+            truku: `Mtalux bi ka hidaw, mring kana ka hiyi mu.`,
+            phonetic: `muh-tah-look bee kah hee-dow, muh-ring kah-nah kah hee-yee moo`,
+            zh: `太陽好熱，我流了滿身的汗。`
+          },
+          {
+            speaker: `夥伴 B（遞水）`,
+            isReply: true,
+            truku: `Kiya hug! Nii ka qsiya, mahi han!`,
+            phonetic: `kee-yah hoog, nee kah kuh-see-yah, mah-hee hahn`,
+            zh: `是喔！這裡有水，拿去喝！`
+          }
+        ],
+        tip: `太陽很大（hidaw）流汗時，記得補充「qsiya」（水），收到水也要記得說 Mhuway su balay！`
+      }
+    ];
+
+    const FLASH_QUESTIONS = [
+      {
+        id: `fq1`,
+        promptTruku: `Meuray ku bi, niqan uqun hug?`,
+        promptPhonetic: `meh-oo-rye koo bee, nee-kahn oo-koon hoog`,
+        clueText: `情境線索：夥伴雙手摸著肚子…`,
+        correctIndex: 0,
+        options: [
+          { label: `摸肚子好餓！回應：Niqan cih blbul ka hini.（這裡有一些香蕉。）`, wordId: `blbul` },
+          { label: `好熱擦汗！回應：Nii ka qsiya, mahi han!（這裡有水，拿去喝！）`, wordId: `qsiya` },
+          { label: `伸懶腰好累！回應：Gaga ka tleengan, tluung cih hi han!（去坐一下！）`, wordId: `baki` }
+        ]
+      },
+      {
+        id: `fq2`,
+        promptTruku: `Mtalux bi ka hidaw, mring kana ka hiyi mu.`,
+        promptPhonetic: `muh-tah-look bee kah hee-dow, muh-ring kah-nah kah hee-yee moo`,
+        clueText: `情境線索：夥伴在太陽下直擦汗…`,
+        correctIndex: 1,
+        options: [
+          { label: `早上好！回應：Mha ku alang mu.（我要回部落。）`, wordId: `bubu` },
+          { label: `擦汗好渴！回應：Nii ka qsiya, mahi han!（這裡有水，拿去喝！）`, wordId: `qsiya` },
+          { label: `肚子餓！回應：Niqan cih blbul ka hini.（這裡有一些香蕉。）`, wordId: `blbul` }
+        ]
+      },
+      {
+        id: `fq3`,
+        promptTruku: `Meuwit ku balay, sangay ku han.`,
+        promptPhonetic: `meh-oo-weet koo bah-lye, sah-ngye koo hahn`,
+        clueText: `情境線索：夥伴伸了個大懶腰…`,
+        correctIndex: 2,
+        options: [
+          { label: `祝你快樂！回應：Mhuway su balay!（非常謝謝你！）`, wordId: `emptgsa` },
+          { label: `肚子餓！回應：Hpuya ku idaw han.（我來煮飯。）`, wordId: `idaw` },
+          { label: `走累了！回應：Gaga ka tleengan, tluung cih hi han!（那邊有張椅子，去坐一下！）`, wordId: `baki` }
+        ]
+      },
+      {
+        id: `fq4`,
+        promptTruku: `Krbuan, mha su inu?`,
+        promptPhonetic: `kuh-boo-ahn, muh-hah soo ee-noo`,
+        clueText: `情境線索：早上在部落小路遇見長輩或同學…`,
+        correctIndex: 0,
+        options: [
+          { label: `微笑早安問候！回應：Mha ku alang mu, qmita tama mu ni bubu mu.（我要回部落探望父母。）`, wordId: `bubu` },
+          { label: `好熱口渴！回應：Nii ka qsiya, mahi han!（拿水去喝！）`, wordId: `qsiya` },
+          { label: `好餓！回應：Mkan ku bunga.（我吃地瓜。）`, wordId: `bunga` }
+        ]
+      },
+      {
+        id: `fq5`,
+        promptTruku: `Mqaras pncingan su!`,
+        promptPhonetic: `muh-kah-rahs pun-tsee-ngahn soo`,
+        clueText: `情境線索：同學對你說生日快樂並送上祝福…`,
+        correctIndex: 1,
+        options: [
+          { label: `好累想休息！回應：Sangay ku han.`, wordId: `huling` },
+          { label: `開心收下祝福！回應：Mhuway su balay!（非常謝謝你！）`, wordId: `emptgsa` },
+          { label: `我要吃飯！回應：Mkmkan ku idaw.`, wordId: `idaw` }
+        ]
+      }
+    ];
+
+    // 8 listening questions (NO text hints shown during attempt) + 2 scenario bonus questions
+    const QUIZ_LISTENING_ITEMS = [
+      { id: `q1`, targetId: `idaw`, distractors: [`blbul`, `qsiya`, `bunga`] },
+      { id: `q2`, targetId: `qsiya`, distractors: [`idaw`, `huling`, `birat`] },
+      { id: `q3`, targetId: `baki`, distractors: [`bubu`, `emptgsa`, `dowriq`] },
+      { id: `q4`, targetId: `bubu`, distractors: [`baki`, `emptgsa`, `mkan`] },
+      { id: `q5`, targetId: `dowriq`, distractors: [`muhing`, `birat`, `huling`] },
+      { id: `q6`, targetId: `muhing`, distractors: [`dowriq`, `birat`, `bunga`] },
+      { id: `q7`, targetId: `birat`, distractors: [`dowriq`, `muhing`, `qsiya`] },
+      { id: `q8`, targetId: `huling`, distractors: [`blbul`, `bunga`, `baki`] }
+    ];
+
+    const QUIZ_BONUS_ITEMS = [
+      {
+        id: `b1`,
+        type: `scenario`,
+        title: `加分題 1：生活需求情境配對`,
+        promptText: `夥伴在大太陽下走了好遠，流了滿身汗說：「Mtalux bi ka hidaw, mring kana ka hiyi mu.」你應該拿哪一樣東西給他最貼心？`,
+        audioTruku: `Mtalux bi ka hidaw, mring kana ka hiyi mu.`,
+        audioPhonetic: `muh-tah-look bee kah hee-dow, muh-ring kah-nah kah hee-yee moo`,
+        targetId: `qsiya`,
+        options: [`qsiya`, `bunga`, `birat`, `huling`],
+        explanation: `太陽好熱流汗口渴了，應該遞給他「qsiya（水）」並說：Nii ka qsiya, mahi han!`
+      },
+      {
+        id: `b2`,
+        type: `scenario`,
+        title: `加分題 2：部落問候情境配對`,
+        promptText: `早上在部落遇見朋友問你：「Krbuan, mha su inu?」你想告訴他你要回家看媽媽（bubu），應該選哪一張圖片與回應？`,
+        audioTruku: `Krbuan, mha su inu?`,
+        audioPhonetic: `kuh-boo-ahn, muh-hah soo ee-noo`,
+        targetId: `bubu`,
+        options: [`bubu`, `emptgsa`, `idaw`, `muhing`],
+        explanation: `回應「Mha ku alang mu, qmita tama mu ni bubu mu.」（我要回部落探望父母），圖卡就是「bubu（母親）」！`
+      }
+    ];
+
+    const SELF_CHECK_ITEMS = [
+      `我能聽懂問候語（Krbuan）和生活單詞（如 idaw、qsiya、bubu 等），並指出正確的圖卡。`,
+      `我能和組員一起開口說出「我餓了、我累了、好熱口渴」等生活句型，並用 Mhuway su balay! 道謝。`,
+      `在 3–4 人小組合作玩遊戲與「圈圈看」時，我有專心聆聽、輪流參與，也鼓勵組員勇敢說族語。`
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE (Persisted via window.notebookAppApi)
+    // =========================================================================
+    let appState = {
+      currentStation: 1,
+      soundEnabled: true,
+      leaderHintMode: false,
+      exploredWords: [],
+      starredWords: [],
+      wordFilter: `all`,
+      station1: {
+        activeDialogueId: `greet`,
+        showZh: true,
+        readIds: [],
+        flashStarted: false,
+        flashIndex: 0,
+        flashAnswers: {},
+        flashDone: false
+      },
+      station3: {
+        activeGame: `simon`,
+        simonRound: 0,
+        simonScore: 0,
+        simonDone: false,
+        matchMode: `pair`,
+        matchDoneCount: 0,
+        raceScoreA: 0,
+        raceScoreB: 0,
+        raceDone: false
+      },
+      station4: {
+        stepIndex: 0,
+        answers: {},
+        bonusAnswers: {},
+        submitted: false,
+        wrongIds: [],
+        retryMode: false,
+        retryQueue: [],
+        retryStep: 0,
+        retryAnswers: {}
+      },
+      selfCheck: [false, false, false]
+    };
+
+    // Transient UI state (non-persisted)
+    let drawerOpen = false;
+    let drawerMode = `flip`;
+    let drawerCardIdx = 0;
+    let drawerFlipped = false;
+    let simonItems = [];
+    let simonSelected = null;
+    let simonFeedback = null;
+    let matchPairs = [];
+    let matchWordOrder = [];
+    let matchPicOrder = [];
+    let matchSelectedWord = null;
+    let matchSelectedPic = null;
+    let matchSolved = [];
+    let matchFeedback = null;
+    let raceRoundTarget = null;
+    let raceOptionsA = [];
+    let raceOptionsB = [];
+    let raceFeedback = null;
+    let audioCtx = null;
+    let lastFocusedBeforeDrawer = null;
+
+    // =========================================================================
+    // 3. CUSTOM VECTOR SVG ILLUSTRATIONS (Uses CSS Tokens Only)
+    // =========================================================================
+    function getIllustrationSvg(id, size, customAlt) {
+      const s = size || 110;
+      const wordObj = WORDS.find(w => w.id === id);
+      const altText = customAlt || (wordObj ? wordObj.alt : `生活情境圖示`);
+      let inner = ``;
+
+      if (id === `idaw`) {
+        inner = `
+          <ellipse cx="60" cy="88" rx="36" ry="10" fill="var(--illus-warm-gray)"/>
+          <path d="M24 58 C24 88 96 88 96 58 Z" fill="var(--illus-bowl)" stroke="var(--illus-outline)" stroke-width="3"/>
+          <rect x="44" y="80" width="32" height="8" rx="3" fill="var(--illus-bowl)" stroke="var(--illus-outline)" stroke-width="2.5"/>
+          <path d="M26 58 Q60 22 94 58 Z" fill="var(--illus-white)" stroke="var(--illus-outline)" stroke-width="3"/>
+          <circle cx="48" cy="48" r="2.2" fill="var(--illus-warm-gray)"/>
+          <circle cx="62" cy="43" r="2.2" fill="var(--illus-warm-gray)"/>
+          <circle cx="72" cy="50" r="2.2" fill="var(--illus-warm-gray)"/>
+          <path d="M44 26 Q40 18 46 12" fill="none" stroke="var(--illus-outline)" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M60 22 Q56 14 62 8" fill="none" stroke="var(--illus-outline)" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M76 26 Q72 18 78 12" fill="none" stroke="var(--illus-outline)" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="78" y1="30" x2="106" y2="18" stroke="var(--illus-brown)" stroke-width="4" stroke-linecap="round"/>
+          <line x1="82" y1="36" x2="108" y2="27" stroke="var(--illus-brown)" stroke-width="4" stroke-linecap="round"/>
+        `;
+      } else if (id === `blbul`) {
+        inner = `
+          <path d="M52 22 L62 16 L66 26 Z" fill="var(--illus-brown)" stroke="var(--illus-outline)" stroke-width="2.5"/>
+          <path d="M54 24 C30 38 22 72 42 96 C50 86 48 54 62 28 Z" fill="var(--illus-yellow)" stroke="var(--illus-outline)" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M58 24 C42 48 40 82 64 98 C72 86 66 56 68 26 Z" fill="var(--illus-yellow)" stroke="var(--illus-outline)" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M64 24 C60 52 66 84 92 94 C96 80 82 52 70 24 Z" fill="var(--illus-yellow-dark)" stroke="var(--illus-outline)" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="42" cy="96" r="3" fill="var(--illus-brown)"/>
+          <circle cx="64" cy="98" r="3" fill="var(--illus-brown)"/>
+          <circle cx="92" cy="94" r="3" fill="var(--illus-brown)"/>
+        `;
+      } else if (id === `qsiya`) {
+        inner = `
+          <polygon points="34,26 86,26 78,98 42,98" fill="var(--illus-water-light)" stroke="var(--illus-outline)" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M37 48 Q49 42 60 48 T83 48 L77 95 L43 95 Z" fill="var(--illus-water)"/>
+          <path d="M37 48 Q49 42 60 48 T83 48" fill="none" stroke="var(--illus-outline)" stroke-width="2.5"/>
+          <path d="M96 34 C96 34 104 46 104 51 A8 8 0 1 1 88 51 C88 46 96 34 96 34 Z" fill="var(--illus-water)" stroke="var(--illus-outline)" stroke-width="2.5"/>
+          <path d="M22 50 C22 50 28 59 28 63 A6 6 0 1 1 16 63 C16 59 22 50 22 50 Z" fill="var(--illus-water)" stroke="var(--illus-outline)" stroke-width="2.5"/>
+        `;
+      } else if (id === `bunga`) {
+        inner = `
+          <path d="M18 68 C16 48 44 30 74 36 C92 40 96 58 84 72 C68 88 22 86 18 68 Z" fill="var(--illus-purple-skin)" stroke="var(--illus-outline)" stroke-width="3"/>
+          <ellipse cx="78" cy="74" rx="24" ry="18" transform="rotate(-18 78 74)" fill="var(--illus-purple-skin)" stroke="var(--illus-outline)" stroke-width="3"/>
+          <ellipse cx="78" cy="74" rx="18" ry="13" transform="rotate(-18 78 74)" fill="var(--illus-orange-flesh)"/>
+          <circle cx="38" cy="54" r="2.2" fill="var(--illus-white)"/>
+          <circle cx="54" cy="48" r="2.2" fill="var(--illus-white)"/>
+        `;
+      } else if (id === `mkan`) {
+        inner = `
+          <circle cx="60" cy="44" r="24" fill="var(--illus-skin)" stroke="var(--illus-outline)" stroke-width="3"/>
+          <path d="M36 42 C36 22 84 22 84 42 C76 34 44 34 36 42 Z" fill="var(--illus-hair-dark)" stroke="var(--illus-outline)" stroke-width="2.5"/>
+          <circle cx="51" cy="44" r="3" fill="var(--illus-outline)"/>
+          <circle cx="69" cy="44" r="3" fill="var(--illus-outline)"/>
+          <circle cx="44" cy="51" r="4" fill="var(--illus-cheek)"/>
+          <circle cx="76" cy="51" r="4" fill="var(--illus-cheek)"/>
+          <path d="M53 54 Q60 62 67 54 Z" fill="var(--illus-red)" stroke="var(--illus-outline)" stroke-width="2"/>
+          <path d="M38 74 C38 96 82 96 82 74 Z" fill="var(--illus-bowl)" stroke="var(--illus-outline)" stroke-width="3"/>
+          <path d="M40 74 Q60 60 80 74 Z" fill="var(--illus-white)" stroke="var(--illus-outline)" stroke-width="2.5"/>
+          <line x1="76" y1="62" x2="102" y2="52" stroke="var(--illus-brown)" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="76" y1="67" x2="103" y2="60" stroke="var(--illus-brown)" stroke-width="3.5" stroke-linecap="round"/>
+        `;
+      } else if (id === `baki`) {
+        inner = `
+          <path d="M26 104 C28 78 92 78 94 104 Z" fill="var(--illus-red)" stroke="var(--illus-outline)" stroke-width="3"/>
+          <path d="M46 82 L60 98 L74 82" fill="var(--illus-white)" stroke="var(--illus-outline)" stroke-width="2.5"/>
+          <circle cx="60" cy="48" r="24" fill="var(--illus-skin)" stroke="var(--illus-outline)" stroke-width="3"/>
+          <path d="M36 44 C34 20 86 20 84 44 C76 32 44 32 36 44 Z" fill="var(--illus-hair-silver)" stroke="var(--illus-outline)" stroke-width="2.5"/>
+          <path d="M46 42 Q51 39 55 42" fill="none" stroke="var(--illus-hair-silver)" stroke-width="3" stroke-linecap="round"/>
+          <path d="M65 42 Q69 39 74 42" fill="none" stroke="var(--illus-hair-silver)" stroke-width="3" stroke-linecap="round"/>
+          <path d="M47 49 Q51 45 55 49" fill="none" stroke="var(--illus-outline)" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M65 49 Q69 45 73 49" fill="none" stroke="var(--illus-outline)" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M52 60 Q60 67 68 60" fill="none" stroke="var(--illus-outline)" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M44 100 L52 92 L60 100 L68 92 L76 100" fill="none" stroke="var(--illus-white)" stroke-width="2.5"/>
+        `;
+      } else if (id === `bubu`) {
+        inner = `
+          <circle cx="60" cy="24" r="10" fill="var(--illus-hair-dark)" stroke="var(--illus-outline)" stroke-width="2.5"/>
+          <path d="M26 104 C28 78 92 78 94 104 Z" fill="var(--illus-bowl)" stroke="var(--illus-outline)" stroke-width="3"/>
+          <path d="M44 82 L60 98 L76 82 Z" fill="var(--illus-red)" stroke="var(--illus-outline)" stroke-width="2.5"/>
+          <circle cx="60" cy="50" r="23" fill="var(--illus-skin)" stroke="var(--illus-outline)" stroke-width="3"/>
+          <path d="M37 48 C37 24 83 24 83 48 C73 36 47 36 37 48 Z" fill="var(--illus-hair-dark)" stroke="var(--illus-outline)" stroke-width="2.5"/>
+          <circle cx="51" cy="50" r="2.8" fill="var(--illus-outline)"/>
+          <circle cx="69" cy="50" r="2.8" fill="var(--illus-outline)"/>
+          <circle cx="44" cy="56" r="4" fill="var(--illus-cheek)"/>
+          <circle cx="76" cy="56" r="4" fill="var(--illus-cheek)"/>
+          <path d="M52 61 Q60 68 68 61" fill="none" stroke="var(--illus-outline)" stroke-width="2.5" stroke-linecap="round"/>
+        `;
+      } else if (id === `emptgsa`) {
+        inner = `
+          <rect x="46" y="18" width="62" height="44" rx="5" fill="var(--illus-green)" stroke="var(--illus-brown)" stroke-width="4"/>
+          <line x1="56" y1="32" x2="96" y2="32" stroke="var(--illus-white)" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="56" y1="44" x2="86" y2="44" stroke="var(--illus-yellow)" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M16 104 C18 78 62 78 64 104 Z" fill="var(--illus-water)" stroke="var(--illus-outline)" stroke-width="3"/>
+          <circle cx="40" cy="56" r="18" fill="var(--illus-skin)" stroke="var(--illus-outline)" stroke-width="3"/>
+          <path d="M22 54 C22 36 58 36 58 54 C50 45 30 45 22 54 Z" fill="var(--illus-hair-dark)"/>
+          <circle cx="34" cy="56" r="2.4" fill="var(--illus-outline)"/>
+          <circle cx="46" cy="56" r="2.4" fill="var(--illus-outline)"/>
+          <path d="M35 65 Q40 69 45 65" fill="none" stroke="var(--illus-outline)" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="56" y1="86" x2="84" y2="54" stroke="var(--illus-brown)" stroke-width="3.5" stroke-linecap="round"/>
+        `;
+      } else if (id === `dowriq`) {
+        inner = `
+          <path d="M20 40 Q38 30 52 38" fill="none" stroke="var(--illus-outline)" stroke-width="4" stroke-linecap="round"/>
+          <path d="M68 38 Q82 30 100 40" fill="none" stroke="var(--illus-outline)" stroke-width="4" stroke-linecap="round"/>
+          <path d="M18 62 Q36 42 54 62 Q36 82 18 62 Z" fill="var(--illus-white)" stroke="var(--illus-outline)" stroke-width="3"/>
+          <path d="M66 62 Q84 42 102 62 Q84 82 66 62 Z" fill="var(--illus-white)" stroke="var(--illus-outline)" stroke-width="3"/>
+          <circle cx="36" cy="62" r="9" fill="var(--illus-brown)"/>
+          <circle cx="84" cy="62" r="9" fill="var(--illus-brown)"/>
+          <circle cx="36" cy="62" r="4.5" fill="var(--illus-outline)"/>
+          <circle cx="84" cy="62" r="4.5" fill="var(--illus-outline)"/>
+          <circle cx="39" cy="59" r="2.2" fill="var(--illus-white)"/>
+          <circle cx="87" cy="59" r="2.2" fill="var(--illus-white)"/>
+        `;
+      } else if (id === `muhing`) {
+        inner = `
+          <circle cx="60" cy="60" r="38" fill="var(--illus-skin)" stroke="var(--illus-outline)" stroke-width="3"/>
+          <path d="M40 46 Q45 42 50 46" fill="none" stroke="var(--illus-outline)" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M70 46 Q75 42 80 46" fill="none" stroke="var(--illus-outline)" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="60" cy="62" r="14" fill="var(--illus-cheek)" opacity="0.35"/>
+          <path d="M60 46 L53 66 Q60 72 67 66 Z" fill="var(--illus-skin-shade)" stroke="var(--illus-outline)" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M48 80 Q60 88 72 80" fill="none" stroke="var(--illus-outline)" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="60" cy="62" r="18" fill="none" stroke="var(--illus-red)" stroke-width="3" stroke-dasharray="4 3"/>
+        `;
+      } else if (id === `birat`) {
+        inner = `
+          <path d="M36 48 C34 22 72 18 76 44 C78 62 66 72 62 84 C60 94 44 96 42 84 C40 76 44 68 38 60 Z" fill="var(--illus-skin)" stroke="var(--illus-outline)" stroke-width="3.5"/>
+          <path d="M46 46 C46 32 66 32 66 46 C66 56 54 60 54 70" fill="none" stroke="var(--illus-outline)" stroke-width="3" stroke-linecap="round"/>
+          <path d="M84 44 Q94 56 84 68" fill="none" stroke="var(--illus-water)" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M94 36 Q108 56 94 76" fill="none" stroke="var(--illus-water)" stroke-width="3.5" stroke-linecap="round"/>
+        `;
+      } else if (id === `huling`) {
+        inner = `
+          <path d="M82 78 Q98 68 94 54" fill="none" stroke="var(--illus-brown)" stroke-width="7" stroke-linecap="round"/>
+          <ellipse cx="62" cy="76" rx="22" ry="18" fill="var(--illus-brown-light)" stroke="var(--illus-outline)" stroke-width="3"/>
+          <rect x="44" y="84" width="8" height="16" rx="4" fill="var(--illus-brown-light)" stroke="var(--illus-outline)" stroke-width="2.5"/>
+          <rect x="68" y="84" width="8" height="16" rx="4" fill="var(--illus-brown-light)" stroke="var(--illus-outline)" stroke-width="2.5"/>
+          <ellipse cx="32" cy="44" rx="8" ry="16" transform="rotate(18 32 44)" fill="var(--illus-brown)" stroke="var(--illus-outline)" stroke-width="3"/>
+          <ellipse cx="72" cy="44" rx="8" ry="16" transform="rotate(-18 72 44)" fill="var(--illus-brown)" stroke="var(--illus-outline)" stroke-width="3"/>
+          <circle cx="52" cy="44" r="20" fill="var(--illus-brown-light)" stroke="var(--illus-outline)" stroke-width="3"/>
+          <ellipse cx="52" cy="51" rx="9" ry="7" fill="var(--illus-cream)"/>
+          <circle cx="44" cy="41" r="2.8" fill="var(--illus-outline)"/>
+          <circle cx="60" cy="41" r="2.8" fill="var(--illus-outline)"/>
+          <ellipse cx="52" cy="49" rx="4" ry="2.8" fill="var(--illus-outline)"/>
+          <path d="M47 55 Q52 59 57 55" fill="none" stroke="var(--illus-outline)" stroke-width="2.2" stroke-linecap="round"/>
+          <rect x="40" y="61" width="24" height="5" rx="2.5" fill="var(--illus-red)"/>
+        `;
+      } else if (id === `scene_greet`) {
+        inner = `
+          <circle cx="88" cy="30" r="14" fill="var(--illus-yellow)" stroke="var(--illus-outline)" stroke-width="2.5"/>
+          <polygon points="10,96 48,46 86,96" fill="var(--illus-green)" stroke="var(--illus-outline)" stroke-width="3" stroke-linejoin="round"/>
+          <polygon points="48,96 82,56 112,96" fill="var(--illus-water)" stroke="var(--illus-outline)" stroke-width="3" stroke-linejoin="round"/>
+          <rect x="44" y="72" width="32" height="24" fill="var(--illus-cream)" stroke="var(--illus-outline)" stroke-width="3"/>
+          <polygon points="38,72 60,54 82,72" fill="var(--illus-red)" stroke="var(--illus-outline)" stroke-width="3" stroke-linejoin="round"/>
+        `;
+      } else if (id === `scene_thanks`) {
+        inner = `
+          <path d="M60 94 C30 74 18 54 24 38 C30 24 48 24 60 38 C72 24 90 24 96 38 C102 54 90 74 60 94 Z" fill="var(--illus-red)" stroke="var(--illus-outline)" stroke-width="3"/>
+          <circle cx="28" cy="22" r="5" fill="var(--illus-yellow)"/>
+          <circle cx="94" cy="24" r="4" fill="var(--illus-water)"/>
+          <circle cx="98" cy="82" r="5" fill="var(--illus-yellow)"/>
+        `;
+      } else if (id === `scene_hungry`) {
+        inner = `
+          <circle cx="60" cy="42" r="20" fill="var(--illus-skin)" stroke="var(--illus-outline)" stroke-width="3"/>
+          <path d="M40 40 C40 20 80 20 80 40 Z" fill="var(--illus-hair-dark)"/>
+          <circle cx="53" cy="42" r="2.5" fill="var(--illus-outline)"/>
+          <circle cx="67" cy="42" r="2.5" fill="var(--illus-outline)"/>
+          <path d="M54 52 Q60 48 66 52" fill="none" stroke="var(--illus-outline)" stroke-width="2.5" stroke-linecap="round"/>
+          <ellipse cx="60" cy="84" rx="22" ry="18" fill="var(--illus-yellow)" stroke="var(--illus-outline)" stroke-width="3"/>
+          <path d="M48 84 Q60 76 72 84" fill="none" stroke="var(--illus-outline)" stroke-width="2.5" stroke-dasharray="3 3"/>
+        `;
+      } else if (id === `scene_tired`) {
+        inner = `
+          <rect x="26" y="64" width="68" height="10" rx="4" fill="var(--illus-brown-light)" stroke="var(--illus-outline)" stroke-width="3"/>
+          <rect x="30" y="34" width="60" height="30" rx="6" fill="var(--illus-brown)" stroke="var(--illus-outline)" stroke-width="3"/>
+          <rect x="34" y="74" width="8" height="24" rx="3" fill="var(--illus-brown)" stroke="var(--illus-outline)" stroke-width="2.5"/>
+          <rect x="78" y="74" width="8" height="24" rx="3" fill="var(--illus-brown)" stroke="var(--illus-outline)" stroke-width="2.5"/>
+        `;
+      } else if (id === `scene_hot`) {
+        inner = `
+          <circle cx="56" cy="56" r="22" fill="var(--illus-yellow)" stroke="var(--illus-outline)" stroke-width="3"/>
+          <line x1="56" y1="18" x2="56" y2="28" stroke="var(--illus-orange-flesh)" stroke-width="4" stroke-linecap="round"/>
+          <line x1="56" y1="84" x2="56" y2="94" stroke="var(--illus-orange-flesh)" stroke-width="4" stroke-linecap="round"/>
+          <line x1="18" y1="56" x2="28" y2="56" stroke="var(--illus-orange-flesh)" stroke-width="4" stroke-linecap="round"/>
+          <line x1="84" y1="56" x2="94" y2="56" stroke="var(--illus-orange-flesh)" stroke-width="4" stroke-linecap="round"/>
+          <path d="M96 64 C96 64 106 78 106 84 A10 10 0 1 1 86 84 C86 78 96 64 96 64 Z" fill="var(--illus-water)" stroke="var(--illus-outline)" stroke-width="2.5"/>
+        `;
+      }
+
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="${s}" height="${s}" role="img" aria-label="${altText}">${inner}</svg>`;
+    }
+
+    // =========================================================================
+    // 4. AUDIO SYNTHESIS & PHONETIC SPEECH ENGINE
+    // =========================================================================
+    function getAudioCtx() {
+      if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playChime(type) {
+      if (!appState.soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const notes = type === `correct` ? [523.25, 659.25, 783.99]
+                    : type === `wrong` ? [311.13, 277.18]
+                    : type === `celebrate` ? [523.25, 659.25, 783.99, 1046.5]
+                    : [440, 554.37];
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type === `wrong` ? `triangle` : `sine`;
+          osc.frequency.setValueAtTime(freq, now + i * 0.08);
+          gain.gain.setValueAtTime(0.001, now + i * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.12, now + i * 0.08 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.24);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.08);
+          osc.stop(now + i * 0.08 + 0.25);
+        });
+      } catch (e) {
+        // Ignore audio errors cleanly
+      }
+    }
+
+    function speakTruku(trukuText, phoneticText, slow) {
+      announceStatus(`正在播放：${slow ? '慢速' : '標準'}語音`);
+      playChime(`tap`);
+      if (!appState.soundEnabled) return;
+      if (typeof window.speechSynthesis === 'undefined') return;
+      try {
+        window.speechSynthesis.cancel();
+        const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+        // Prefer Indonesian/Malay voice for natural Austronesian vowel/consonant reading, else en-US phonetic
+        const austroVoice = voices.find(v => v.lang && (v.lang.startsWith(`id`) || v.lang.startsWith(`ms`)));
+        const enVoice = voices.find(v => v.lang && v.lang.startsWith(`en`));
+        const utter = new SpeechSynthesisUtterance(austroVoice ? trukuText : (phoneticText || trukuText));
+        if (austroVoice) {
+          utter.voice = austroVoice;
+          utter.lang = austroVoice.lang;
+        } else if (enVoice) {
+          utter.voice = enVoice;
+          utter.lang = enVoice.lang;
+        } else {
+          utter.lang = `en-US`;
+        }
+        utter.rate = slow ? 0.62 : 0.84;
+        utter.pitch = 1.05;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        // Safe fallback: chime already played
+      }
+    }
+
+    function speakWordById(wordId, slow) {
+      const w = WORDS.find(item => item.id === wordId);
+      if (!w) return;
+      speakTruku(w.truku, w.phonetic, slow);
+    }
+
+    function announceStatus(msg) {
+      const el = document.getElementById(`live-announcer`);
+      if (el) el.textContent = msg;
+    }
+
+    // =========================================================================
+    // 5. STATE PERSISTENCE & GLOBAL CONTROLS
+    // =========================================================================
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Fail quietly
+      }
+    }
+
+    async function loadState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+            appState.station1 = Object.assign({}, {
+              activeDialogueId: `greet`,
+              showZh: true,
+              readIds: [],
+              flashStarted: false,
+              flashIndex: 0,
+              flashAnswers: {},
+              flashDone: false
+            }, saved.station1 || {});
+            appState.station3 = Object.assign({}, {
+              activeGame: `simon`,
+              simonRound: 0,
+              simonScore: 0,
+              simonDone: false,
+              matchMode: `pair`,
+              matchDoneCount: 0,
+              raceScoreA: 0,
+              raceScoreB: 0,
+              raceDone: false
+            }, saved.station3 || {});
+            appState.station4 = Object.assign({}, {
+              stepIndex: 0,
+              answers: {},
+              bonusAnswers: {},
+              submitted: false,
+              wrongIds: [],
+              retryMode: false,
+              retryQueue: [],
+              retryStep: 0,
+              retryAnswers: {}
+            }, saved.station4 || {});
+            if (!Array.isArray(appState.selfCheck) || appState.selfCheck.length !== 3) {
+              appState.selfCheck = [false, false, false];
+            }
+          }
+        }
+      } catch (e) {
+        // Use defaults
+      }
+    }
+
+    function toggleSound() {
+      appState.soundEnabled = !appState.soundEnabled;
+      updateHeaderControls();
+      if (appState.soundEnabled) playChime(`tap`);
+      saveState();
+    }
+
+    function toggleLeaderMode() {
+      appState.leaderHintMode = !appState.leaderHintMode;
+      updateHeaderControls();
+      renderCurrentStation();
+      saveState();
+    }
+
+    function handleResetAll(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `再點一次確認重設`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      const span = btn.querySelector(`span`);
+      if (span) span.textContent = `重設探索進度`;
+
+      appState = {
+        currentStation: 1,
+        soundEnabled: appState.soundEnabled,
+        leaderHintMode: appState.leaderHintMode,
+        exploredWords: [],
+        starredWords: [],
+        wordFilter: `all`,
+        station1: { activeDialogueId: `greet`, showZh: true, readIds: [], flashStarted: false, flashIndex: 0, flashAnswers: {}, flashDone: false },
+        station3: { activeGame: `simon`, simonRound: 0, simonScore: 0, simonDone: false, matchMode: `pair`, matchDoneCount: 0, raceScoreA: 0, raceScoreB: 0, raceDone: false },
+        station4: { stepIndex: 0, answers: {}, bonusAnswers: {}, submitted: false, wrongIds: [], retryMode: false, retryQueue: [], retryStep: 0, retryAnswers: {} },
+        selfCheck: [false, false, false]
+      };
+      initSimonRound(true);
+      initMatchGame();
+      initRaceRound();
+      saveState();
+      switchStation(1);
+      announceStatus(`已重設所有學習紀錄`);
+    }
+
+    function updateHeaderControls() {
+      const soundBtn = document.getElementById(`btn-toggle-sound`);
+      const soundLbl = document.getElementById(`sound-label`);
+      if (soundBtn && soundLbl) {
+        soundBtn.setAttribute(`aria-pressed`, appState.soundEnabled ? `true` : `false`);
+        soundLbl.textContent = appState.soundEnabled ? `音效與語音：開啟` : `音效與語音：靜音`;
+      }
+      const leaderBtn = document.getElementById(`btn-toggle-leader`);
+      const leaderLbl = document.getElementById(`leader-label`);
+      if (leaderBtn && leaderLbl) {
+        leaderBtn.setAttribute(`aria-pressed`, appState.leaderHintMode ? `true` : `false`);
+        leaderLbl.textContent = appState.leaderHintMode ? `小老師念讀提示：開啟` : `小老師念讀提示：關閉`;
+      }
+      const starEl = document.getElementById(`starred-count`);
+      if (starEl) starEl.textContent = String(appState.starredWords.length);
+    }
+
+    function computeStationDone(num) {
+      if (num === 1) {
+        return appState.station1.readIds.length >= 3 && appState.station1.flashDone;
+      }
+      if (num === 2) {
+        return appState.exploredWords.length >= 12;
+      }
+      if (num === 3) {
+        return appState.station3.simonDone || appState.station3.matchDoneCount > 0 || appState.station3.raceDone;
+      }
+      if (num === 4) {
+        return appState.station4.submitted;
+      }
+      return false;
+    }
+
+    function computeQuizScore() {
+      let correct = 0;
+      QUIZ_LISTENING_ITEMS.forEach(item => {
+        if (appState.station4.answers[item.id] === item.targetId) correct += 1;
+      });
+      let bonus = 0;
+      QUIZ_BONUS_ITEMS.forEach(b => {
+        if (appState.station4.bonusAnswers[b.id] === b.targetId) bonus += 1;
+      });
+      return { correct, total: QUIZ_LISTENING_ITEMS.length, bonus };
+    }
+
+    function updateProgressSummary() {
+      const doneCount = [1, 2, 3, 4].filter(computeStationDone).length;
+      const wordPct = Math.round((appState.exploredWords.length / 12) * 30);
+      const st1Pct = computeStationDone(1) ? 20 : Math.min(15, appState.station1.readIds.length * 3);
+      const st3Pct = computeStationDone(3) ? 20 : 0;
+      const st4Pct = appState.station4.submitted ? 20 : Math.round((Object.keys(appState.station4.answers).length / 8) * 15);
+      const checkPct = appState.selfCheck.filter(Boolean).length >= 3 ? 10 : 0;
+      const totalPct = Math.min(100, wordPct + st1Pct + st3Pct + st4Pct + checkPct);
+
+      const pctEl = document.getElementById(`overall-pct`);
+      const barEl = document.getElementById(`overall-progress-bar`);
+      const fillEl = document.getElementById(`overall-progress-fill`);
+      if (pctEl) pctEl.textContent = `${totalPct}%`;
+      if (barEl) barEl.setAttribute(`aria-valuenow`, String(totalPct));
+      if (fillEl) fillEl.style.width = `${Math.max(6, totalPct)}%`;
+
+      const wordsEl = document.getElementById(`stat-words`);
+      const stEl = document.getElementById(`stat-stations`);
+      const quizEl = document.getElementById(`stat-quiz`);
+      if (wordsEl) wordsEl.textContent = `${appState.exploredWords.length} / 12`;
+      if (stEl) stEl.textContent = `${doneCount} / 4`;
+      if (quizEl) {
+        if (appState.station4.submitted) {
+          const qs = computeQuizScore();
+          quizEl.textContent = `${qs.correct}/${qs.total} (+${qs.bonus})`;
+        } else {
+          quizEl.textContent = `未測驗`;
+        }
+      }
+
+      for (let i = 1; i <= 4; i++) {
+        const b = document.getElementById(`badge-st-${i}`);
+        if (b) {
+          if (computeStationDone(i)) {
+            b.textContent = `✓ 已完成`;
+          } else if (appState.currentStation === i) {
+            b.textContent = `進行中`;
+          } else {
+            b.textContent = i === 1 ? `進行中` : `待探索`;
+          }
+        }
+      }
+      const b5 = document.getElementById(`badge-st-5`);
+      if (b5) {
+        b5.textContent = appState.selfCheck.every(Boolean) ? `✓ 已自評` : `總結`;
+      }
+    }
+
+    function switchStation(num) {
+      appState.currentStation = num;
+      for (let i = 1; i <= 5; i++) {
+        const tab = document.getElementById(`tab-${i}`);
+        if (tab) {
+          tab.setAttribute(`aria-selected`, i === num ? `true` : `false`);
+          tab.setAttribute(`tabindex`, i === num ? `0` : `-1`);
+        }
+      }
+      const container = document.getElementById(`station-container`);
+      if (container) {
+        container.setAttribute(`aria-labelledby`, `tab-${num}`);
+      }
+      updateProgressSummary();
+      renderCurrentStation();
+      saveState();
+      const mainEl = document.getElementById(`main-workspace`);
+      if (mainEl) mainEl.focus({ preventScroll: true });
+    }
+
+    function renderCurrentStation() {
+      const container = document.getElementById(`station-container`);
+      if (!container) return;
+
+      if (appState.currentStation === 1) {
+        container.innerHTML = renderStation1();
+      } else if (appState.currentStation === 2) {
+        container.innerHTML = renderStation2();
+      } else if (appState.currentStation === 3) {
+        container.innerHTML = renderStation3();
+      } else if (appState.currentStation === 4) {
+        container.innerHTML = renderStation4();
+      } else {
+        container.innerHTML = renderStation5();
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function renderPager(prevNum, nextNum, nextLabel) {
+      return `
+        <div class="station-pager">
+          ${prevNum ? `<button type="button" class="btn btn-soft" onclick="switchStation(${prevNum})"><i data-lucide="arrow-left" aria-hidden="true"></i><span>回到站點 ${prevNum}</span></button>` : `<span></span>`}
+          ${nextNum ? `<button type="button" class="btn btn-primary" onclick="switchStation(${nextNum})"><span>${nextLabel}</span><i data-lucide="arrow-right" aria-hidden="true"></i></button>` : `<span></span>`}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 6. STATION 1: 生活小劇場
+    // =========================================================================
+    function renderStation1() {
+      const st1 = appState.station1;
+      const activeD = DIALOGUES.find(d => d.id === st1.activeDialogueId) || DIALOGUES[0];
+      const isRead = st1.readIds.includes(activeD.id);
+
+      const sceneButtons = DIALOGUES.map(d => {
+        const readMark = st1.readIds.includes(d.id) ? `✓ ` : ``;
+        return `<button type="button" class="chip-btn" aria-pressed="${d.id === activeD.id}" onclick="selectDialogue('${d.id}')">${readMark}${d.title}</button>`;
+      }).join(``);
+
+      const linesHtml = activeD.lines.map((line, idx) => `
+        <div class="dialogue-bubble ${line.isReply ? 'is-reply' : ''}">
+          <div class="dialogue-role">
+            <span>${line.speaker}</span>
+            <div style="display:flex; gap:var(--space-xs);">
+              <button type="button" class="btn btn-primary" onclick="speakDialogueLine('${activeD.id}', ${idx}, false)">
+                <i data-lucide="volume-2" aria-hidden="true"></i>
+                <span>播放語音</span>
+              </button>
+              <button type="button" class="btn btn-soft" onclick="speakDialogueLine('${activeD.id}', ${idx}, true)">
+                <span>🐢 慢速</span>
+              </button>
+            </div>
+          </div>
+          <p class="truku-sentence">${line.truku}</p>
+          ${st1.showZh ? `<p class="zh-translation">${line.zh}</p>` : `<p class="zh-translation">（已隱藏中文，請小組試著聽懂或用肢體動作猜意思！）</p>`}
+          ${appState.leaderHintMode ? `<p class="zh-translation">小老師唸法參考：${line.phonetic}</p>` : ``}
+        </div>
+      `).join(``);
+
+      const flashSectionHtml = renderFlashChallenge();
+
+      return `
+        <section aria-labelledby="s1-title">
+          <div class="section-header">
+            <div>
+              <span class="badge">站點 1・小組對話＆肢體暖身</span>
+              <h2 id="s1-title" class="section-title">生活小劇場：問候、道謝與生理需求</h2>
+              <p class="section-desc">請 3–4 人小組輪流點選播放，先做做看肢體動作、再大聲跟著開口說！熟悉這 5 幕對話後，挑戰下方的「快閃反應」。</p>
+            </div>
+            <button type="button" class="btn btn-soft" onclick="toggleDialogueZh()">
+              <i data-lucide="${st1.showZh ? 'eye-off' : 'eye'}" aria-hidden="true"></i>
+              <span>${st1.showZh ? '隱藏中文（練習盲聽）' : '顯示中文翻譯'}</span>
+            </button>
+          </div>
+
+          <div class="scene-pills" role="group" aria-label="選擇生活小劇場情境">
+            ${sceneButtons}
+          </div>
+
+          <div class="card">
+            <div class="theater-grid">
+              <div class="scene-visual-box">
+                <span class="badge badge-grape">${activeD.badge}</span>
+                ${getIllustrationSvg(activeD.sceneId, 140, activeD.sceneAlt)}
+                <div class="badge badge-sky">${activeD.gesture}</div>
+                <p style="margin:0; font-size:var(--label-size); color:var(--on-surface-variant);">${activeD.tip}</p>
+                <button type="button" class="btn ${isRead ? 'btn-positive' : 'btn-secondary'}" onclick="markDialogueRead('${activeD.id}')">
+                  <i data-lucide="${isRead ? 'check-circle-2' : 'users'}" aria-hidden="true"></i>
+                  <span>${isRead ? '✓ 小組已完成這幕演練' : '標記：我們演練完這幕了！'}</span>
+                </button>
+              </div>
+              <div class="dialogue-list">
+                ${linesHtml}
+              </div>
+            </div>
+          </div>
+
+          <div class="card card-sky" style="margin-top: var(--space-lg);">
+            ${flashSectionHtml}
+          </div>
+
+          ${renderPager(null, 2, `前往站點 2：12 單詞尋寶圖鑑`)}
+        </section>
+      `;
+    }
+
+    function renderFlashChallenge() {
+      const st1 = appState.station1;
+      if (!st1.flashStarted) {
+        return `
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-md);">
+            <div>
+              <span class="badge badge-grape">快閃反應挑戰</span>
+              <h3 class="section-title" style="font-size:var(--subhead-size); margin-top:var(--space-xs);">聽到需求句，立刻做出動作並選回應！</h3>
+              <p class="section-desc">共 5 題情境快閃：點擊開始後請先聽語音、看肢體線索，快速選出最適合的族語回應。</p>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="startFlashChallenge()">
+              <i data-lucide="zap" aria-hidden="true"></i>
+              <span>⚡ 開始快閃反應挑戰</span>
+            </button>
+          </div>
+        `;
+      }
+
+      if (st1.flashDone) {
+        const correctCount = FLASH_QUESTIONS.filter(q => st1.flashAnswers[q.id] === q.correctIndex).length;
+        return `
+          <div>
+            <span class="badge badge-positive">✓ 快閃反應完成！</span>
+            <h3 class="section-title" style="margin-top:var(--space-xs);">太棒了！小組快閃答對 ${correctCount} / ${FLASH_QUESTIONS.length} 題</h3>
+            <p class="section-desc">請全組一起拍手並大聲說一聲：「Mhuway su balay!」（非常謝謝你！）</p>
+            <div style="margin-top:var(--space-md); display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+              <button type="button" class="btn btn-secondary" onclick="restartFlashChallenge()">
+                <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+                <span>再玩一次快閃反應</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      const q = FLASH_QUESTIONS[st1.flashIndex];
+      const chosen = st1.flashAnswers[q.id];
+      const answered = typeof chosen === `number`;
+
+      const optsHtml = q.options.map((opt, idx) => {
+        let cls = `choice-card`;
+        let symbol = ``;
+        if (answered) {
+          if (idx === q.correctIndex) {
+            cls += ` is-correct`;
+            symbol = `✓ `;
+          } else if (idx === chosen) {
+            cls += ` is-wrong`;
+            symbol = `✕ `;
+          }
+        }
+        return `
+          <button type="button" class="${cls}" ${answered ? 'disabled' : ''} onclick="answerFlash(${idx})">
+            ${getIllustrationSvg(opt.wordId, 76)}
+            <span>${symbol}${opt.label}</span>
+          </button>
+        `;
+      }).join(``);
+
+      let feedbackHtml = ``;
+      if (answered) {
+        const isRight = chosen === q.correctIndex;
+        feedbackHtml = `
+          <div class="feedback-box ${isRight ? 'is-positive' : 'is-error'}">
+            <span class="feedback-symbol" aria-hidden="true">${isRight ? '✓' : '✕'}</span>
+            <div>
+              <div>${isRight ? '答對了！動作與回應完全正確！' : '再想一下喔！正確回應是：' + q.options[q.correctIndex].label}</div>
+              <div style="margin-top:var(--space-sm);">
+                <button type="button" class="btn btn-primary" onclick="nextFlashQuestion()">
+                  <span>${st1.flashIndex < FLASH_QUESTIONS.length - 1 ? '下一題快閃' : '查看快閃成績'}</span>
+                  <i data-lucide="arrow-right" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+            <span class="badge badge-grape">快閃第 ${st1.flashIndex + 1} / ${FLASH_QUESTIONS.length} 題</span>
+            <div style="display:flex; gap:var(--space-sm);">
+              <button type="button" class="btn btn-primary" onclick="speakTruku('${q.promptTruku}', '${q.promptPhonetic}', false)">
+                <i data-lucide="volume-2" aria-hidden="true"></i>
+                <span>🔊 播放情境句</span>
+              </button>
+              <button type="button" class="btn btn-soft" onclick="speakTruku('${q.promptTruku}', '${q.promptPhonetic}', true)">
+                <span>🐢 慢速</span>
+              </button>
+            </div>
+          </div>
+          <p style="font-size:1.25rem; font-weight:800; margin:var(--space-md) 0 var(--space-xs) 0;">${q.promptTruku}</p>
+          <p style="margin:0; color:var(--on-surface-variant);">${q.clueText}</p>
+          ${appState.leaderHintMode ? `<p style="margin:var(--space-xs) 0 0 0; font-size:var(--label-size); color:var(--secondary);">小老師唸法：${q.promptPhonetic}</p>` : ``}
+          <div class="flash-options">${optsHtml}</div>
+          ${feedbackHtml}
+        </div>
+      `;
+    }
+
+    function selectDialogue(id) {
+      appState.station1.activeDialogueId = id;
+      saveState();
+      renderCurrentStation();
+    }
+
+    function toggleDialogueZh() {
+      appState.station1.showZh = !appState.station1.showZh;
+      saveState();
+      renderCurrentStation();
+    }
+
+    function speakDialogueLine(dialogueId, lineIndex, slow) {
+      const d = DIALOGUES.find(item => item.id === dialogueId);
+      if (!d || !d.lines[lineIndex]) return;
+      speakTruku(d.lines[lineIndex].truku, d.lines[lineIndex].phonetic, slow);
+    }
+
+    function markDialogueRead(id) {
+      if (!appState.station1.readIds.includes(id)) {
+        appState.station1.readIds.push(id);
+        playChime(`correct`);
+      }
+      updateProgressSummary();
+      saveState();
+      renderCurrentStation();
+    }
+
+    function startFlashChallenge() {
+      appState.station1.flashStarted = true;
+      appState.station1.flashIndex = 0;
+      appState.station1.flashAnswers = {};
+      appState.station1.flashDone = false;
+      saveState();
+      renderCurrentStation();
+      const firstQ = FLASH_QUESTIONS[0];
+      speakTruku(firstQ.promptTruku, firstQ.promptPhonetic, false);
+    }
+
+    function restartFlashChallenge() {
+      startFlashChallenge();
+    }
+
+    function answerFlash(idx) {
+      const q = FLASH_QUESTIONS[appState.station1.flashIndex];
+      appState.station1.flashAnswers[q.id] = idx;
+      playChime(idx === q.correctIndex ? `correct` : `wrong`);
+      saveState();
+      renderCurrentStation();
+    }
+
+    function nextFlashQuestion() {
+      if (appState.station1.flashIndex < FLASH_QUESTIONS.length - 1) {
+        appState.station1.flashIndex += 1;
+        saveState();
+        renderCurrentStation();
+        const nextQ = FLASH_QUESTIONS[appState.station1.flashIndex];
+        speakTruku(nextQ.promptTruku, nextQ.promptPhonetic, false);
+      } else {
+        appState.station1.flashDone = true;
+        playChime(`celebrate`);
+        updateProgressSummary();
+        saveState();
+        renderCurrentStation();
+      }
+    }
+
+    // =========================================================================
+    // 7. STATION 2: 12 個太魯閣語生活單詞尋寶圖鑑
+    // =========================================================================
+    function highlightLetter(word, target) {
+      const idx = word.toLowerCase().indexOf(target.toLowerCase());
+      if (idx === -1) return word;
+      const before = word.slice(0, idx);
+      const mid = word.slice(idx, idx + target.length);
+      const after = word.slice(idx + target.length);
+      return `${before}<mark>${mid}</mark>${after}`;
+    }
+
+    function renderStation2() {
+      const filter = appState.wordFilter || `all`;
+      const filtered = WORDS.filter(w => {
+        if (filter === `all`) return true;
+        if (filter === `unfound`) return !appState.exploredWords.includes(w.id);
+        return w.category === filter;
+      });
+
+      const cardsHtml = filtered.length === 0
+        ? `<div class="card"><p style="margin:0; font-weight:700;">✓ 這個分類的單詞已經全部尋獲完成！可以點「全部 (12)」複習所有寶藏。</p></div>`
+        : `<div class="card-grid">
+            ${filtered.map(w => {
+              const isFound = appState.exploredWords.includes(w.id);
+              const isStar = appState.starredWords.includes(w.id);
+              return `
+                <article class="card word-card ${isFound ? 'is-found' : ''}">
+                  <div class="word-card-top">
+                    <span class="badge badge-grape">${w.categoryLabel}</span>
+                    <span class="badge ${isFound ? 'badge-positive' : 'badge-sky'}">${isFound ? '✓ 已尋獲' : '尚未蓋章'}</span>
+                  </div>
+                  <div class="word-illus-wrap">
+                    ${getIllustrationSvg(w.id, 112)}
+                  </div>
+                  <div>
+                    <h3 class="word-truku">${highlightLetter(w.truku, w.letterTarget)}</h3>
+                    <p class="word-zh">${w.zh}</p>
+                  </div>
+                  <div class="word-meta">
+                    <span><strong>音節節奏：</strong>${w.syllables}</span>
+                    <span><strong>字母線索：</strong>${w.letterLesson}（${w.letterPos}出現「${w.letterTarget}」）</span>
+                    <span><strong>生活短句：</strong>${w.exampleTruku}（${w.exampleZh}）</span>
+                    ${appState.leaderHintMode ? `<span><strong>小老師唸法：</strong>${w.phonetic}</span>` : ``}
+                  </div>
+                  <div class="word-actions">
+                    <button type="button" class="btn btn-primary" onclick="listenAndDiscover('${w.id}', false)">
+                      <i data-lucide="volume-2" aria-hidden="true"></i>
+                      <span>聽發音</span>
+                    </button>
+                    <button type="button" class="btn btn-soft" onclick="listenAndDiscover('${w.id}', true)">
+                      <span>🐢 慢速</span>
+                    </button>
+                    <button type="button" class="btn ${isFound ? 'btn-positive' : 'btn-secondary'}" onclick="toggleFoundWord('${w.id}')">
+                      <i data-lucide="${isFound ? 'check' : 'compass'}" aria-hidden="true"></i>
+                      <span>${isFound ? '已蓋章' : '找到並蓋章'}</span>
+                    </button>
+                    <button type="button" class="btn btn-quiet" aria-pressed="${isStar}" onclick="toggleStarWord('${w.id}')">
+                      <span>${isStar ? '★ 已加入複習' : '☆ 標記複習'}</span>
+                    </button>
+                  </div>
+                </article>
+              `;
+            }).join(``)}
+          </div>`;
+
+      return `
+        <section aria-labelledby="s2-title">
+          <div class="section-header">
+            <div>
+              <span class="badge">站點 2・12 個生活高頻單詞</span>
+              <h2 id="s2-title" class="section-title">Alang 單詞尋寶圖鑑（已尋獲 ${appState.exploredWords.length} / 12 詞）</h2>
+              <p class="section-desc">點開每張圖鑑聽發音、看看《字母篇》裡的目標字母躲在字首還是字中，並和組員大聲唸一遍蓋章尋寶！</p>
+            </div>
+          </div>
+
+          <div class="scene-pills" role="group" aria-label="單詞分類篩選">
+            <button type="button" class="chip-btn" aria-pressed="${filter === 'all'}" onclick="setWordFilter('all')">全部 (12)</button>
+            <button type="button" class="chip-btn" aria-pressed="${filter === 'food'}" onclick="setWordFilter('food')">食物與飲食 (5)</button>
+            <button type="button" class="chip-btn" aria-pressed="${filter === 'people'}" onclick="setWordFilter('people')">人物稱謂 (3)</button>
+            <button type="button" class="chip-btn" aria-pressed="${filter === 'body_animal'}" onclick="setWordFilter('body_animal')">身體與動物 (4)</button>
+            <button type="button" class="chip-btn" aria-pressed="${filter === 'unfound'}" onclick="setWordFilter('unfound')">尚未尋獲 (${12 - appState.exploredWords.length})</button>
+          </div>
+
+          ${appState.exploredWords.length >= 12 ? `
+            <div class="feedback-box is-positive" style="margin-bottom:var(--space-lg);">
+              <span class="feedback-symbol" aria-hidden="true">✓</span>
+              <span>太厲害了！小組已經集滿全部 12 個太魯閣語生活單詞寶藏！接下來到站點 3 玩遊戲檢驗一下吧！</span>
+            </div>
+          ` : ``}
+
+          ${cardsHtml}
+          ${renderPager(1, 3, `前往站點 3：雙重辨詞互動遊戲`)}
+        </section>
+      `;
+    }
+
+    function setWordFilter(cat) {
+      appState.wordFilter = cat;
+      saveState();
+      renderCurrentStation();
+    }
+
+    function listenAndDiscover(wordId, slow) {
+      speakWordById(wordId, slow);
+      if (!appState.exploredWords.includes(wordId)) {
+        appState.exploredWords.push(wordId);
+        updateProgressSummary();
+        saveState();
+        renderCurrentStation();
+      }
+    }
+
+    function toggleFoundWord(wordId) {
+      const idx = appState.exploredWords.indexOf(wordId);
+      if (idx === -1) {
+        appState.exploredWords.push(wordId);
+        playChime(`correct`);
+      } else {
+        appState.exploredWords.splice(idx, 1);
+      }
+      updateProgressSummary();
+      saveState();
+      renderCurrentStation();
+    }
+
+    function toggleStarWord(wordId) {
+      const idx = appState.starredWords.indexOf(wordId);
+      if (idx === -1) {
+        appState.starredWords.push(wordId);
+        playChime(`tap`);
+      } else {
+        appState.starredWords.splice(idx, 1);
+      }
+      updateHeaderControls();
+      saveState();
+      renderCurrentStation();
+      if (drawerOpen) renderDrawerBody();
+    }
+
+    // =========================================================================
+    // 8. STATION 3: 雙重辨詞互動遊戲
+    // =========================================================================
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function initSimonRound(resetScore) {
+      if (resetScore) {
+        appState.station3.simonRound = 0;
+        appState.station3.simonScore = 0;
+        appState.station3.simonDone = false;
+      }
+      const pool = shuffleArray(WORDS);
+      const target = pool[0];
+      const opts = shuffleArray([target, pool[1], pool[2], pool[3]]);
+      simonItems = { target, opts };
+      simonSelected = null;
+      simonFeedback = null;
+    }
+
+    function initMatchGame() {
+      const picked = shuffleArray(WORDS).slice(0, 6);
+      matchPairs = picked;
+      matchWordOrder = shuffleArray(picked);
+      matchPicOrder = shuffleArray(picked);
+      matchSelectedWord = null;
+      matchSelectedPic = null;
+      matchSolved = [];
+      matchFeedback = null;
+    }
+
+    function initRaceRound() {
+      const pool = shuffleArray(WORDS);
+      const target = pool[0];
+      raceRoundTarget = target;
+      raceOptionsA = shuffleArray([target, pool[1], pool[2]]);
+      raceOptionsB = shuffleArray([target, pool[3], pool[4]]);
+      raceFeedback = null;
+    }
+
+    function renderStation3() {
+      const activeGame = appState.station3.activeGame || `simon`;
+      const gameBody = activeGame === `simon` ? renderGameSimon() : renderGameMatch();
+
+      return `
+        <section aria-labelledby="s3-title">
+          <div class="section-header">
+            <div>
+              <span class="badge">站點 3・團隊聽說競技</span>
+              <h2 id="s3-title" class="section-title">雙重辨詞互動遊戲</h2>
+              <p class="section-desc">靈感來自《教師手冊》創意魔宮與綜合活動「好朋友」遊戲！小組可先玩「老師說指一指」，再挑戰「好朋友單詞拍拍樂」。</p>
+            </div>
+          </div>
+
+          <div class="game-mode-switch" role="group" aria-label="選擇互動遊戲">
+            <button type="button" class="btn ${activeGame === 'simon' ? 'btn-primary' : 'btn-soft'}" onclick="switchGame('simon')">
+              <i data-lucide="pointer" aria-hidden="true"></i>
+              <span>遊戲 A：老師說，指一指 ${appState.station3.simonDone ? '✓' : ''}</span>
+            </button>
+            <button type="button" class="btn ${activeGame === 'match' ? 'btn-primary' : 'btn-soft'}" onclick="switchGame('match')">
+              <i data-lucide="sparkles" aria-hidden="true"></i>
+              <span>遊戲 B：好朋友單詞拍拍樂 ${(appState.station3.matchDoneCount > 0 || appState.station3.raceDone) ? '✓' : ''}</span>
+            </button>
+          </div>
+
+          <div class="card card-grape game-arena">
+            ${gameBody}
+          </div>
+
+          ${renderPager(2, 4, `前往站點 4：「圈圈看」聽音測驗`)}
+        </section>
+      `;
+    }
+
+    function renderGameSimon() {
+      const st3 = appState.station3;
+      if (st3.simonDone) {
+        return `
+          <div style="text-align:center; padding:var(--space-lg);">
+            <span class="badge badge-positive">✓ 遊戲 A 過關！</span>
+            <h3 class="section-title" style="margin-top:var(--space-sm);">老師說，指一指完成！（答對 ${st3.simonScore} / 6 回合）</h3>
+            <p class="section-desc" style="margin:0 auto var(--space-md) auto;">小組已經能快速聽音指出正確圖卡了，接下來試試「遊戲 B：好朋友單詞拍拍樂」吧！</p>
+            <div style="display:flex; justify-content:center; gap:var(--space-sm); flex-wrap:wrap;">
+              <button type="button" class="btn btn-secondary" onclick="restartSimon()">
+                <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+                <span>再玩一次</span>
+              </button>
+              <button type="button" class="btn btn-primary" onclick="switchGame('match')">
+                <span>挑戰遊戲 B：拍拍樂</span>
+                <i data-lucide="arrow-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      if (!simonItems || !simonItems.target) initSimonRound(false);
+      const target = simonItems.target;
+      const isBody = [`dowriq`, `muhing`, `birat`].includes(target.id);
+
+      const optsHtml = simonItems.opts.map(w => {
+        let cls = `choice-card`;
+        let mark = ``;
+        if (simonSelected) {
+          if (w.id === target.id && simonSelected === target.id) {
+            cls += ` is-correct`;
+            mark = `✓ `;
+          } else if (w.id === simonSelected && w.id !== target.id) {
+            cls += ` is-wrong`;
+            mark = `✕ `;
+          }
+        }
+        return `
+          <button type="button" class="${cls}" onclick="pickSimonOption('${w.id}')">
+            ${getIllustrationSvg(w.id, 96)}
+            <span>${mark}${simonSelected === target.id && w.id === target.id ? w.truku + '（' + w.zh + '）' : '點我指一指'}</span>
+          </button>
+        `;
+      }).join(``);
+
+      return `
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+            <span class="badge badge-grape">第 ${st3.simonRound + 1} / 6 回合・目前得分：${st3.simonScore}</span>
+            <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" onclick="speakWordById('${target.id}', false)">
+                <i data-lucide="volume-2" aria-hidden="true"></i>
+                <span>🔊 Emptgsa（老師）說：聽指令</span>
+              </button>
+              <button type="button" class="btn btn-soft" onclick="speakWordById('${target.id}', true)">
+                <span>🐢 慢速再聽一次</span>
+              </button>
+            </div>
+          </div>
+
+          ${appState.leaderHintMode ? `
+            <div class="feedback-box is-warning">
+              <span class="feedback-symbol" aria-hidden="true">!</span>
+              <span>小老師唸讀提示（請唸出後讓組員指圖）：<strong>${target.truku}</strong>（讀音：${target.phonetic}）</span>
+            </div>
+          ` : ``}
+
+          <p style="font-weight:700; margin:var(--space-md) 0;">請小組輪流點擊正確圖卡，並一起大聲唸出來！</p>
+          <div class="picture-grid-4">${optsHtml}</div>
+
+          ${simonFeedback ? `
+            <div class="feedback-box ${simonFeedback.ok ? 'is-positive' : 'is-error'}">
+              <span class="feedback-symbol" aria-hidden="true">${simonFeedback.ok ? '✓' : '✕'}</span>
+              <div style="flex:1;">
+                <div>${simonFeedback.msg}</div>
+                ${simonFeedback.ok && isBody ? `<div style="margin-top:var(--space-xs); font-size:var(--label-size);">身體加碼任務：請大家一起用手摸一摸自己的「${target.zh}（${target.truku}）」！</div>` : ``}
+                ${simonFeedback.ok ? `
+                  <div style="margin-top:var(--space-sm);">
+                    <button type="button" class="btn btn-primary" onclick="nextSimonRound()">
+                      <span>${st3.simonRound < 5 ? '下一回合' : '完成遊戲 A'}</span>
+                      <i data-lucide="arrow-right" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                ` : ``}
+              </div>
+            </div>
+          ` : ``}
+        </div>
+      `;
+    }
+
+    function renderGameMatch() {
+      const mode = appState.station3.matchMode || `pair`;
+      return `
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-md);">
+            <div class="scene-pills" style="margin:0;">
+              <button type="button" class="chip-btn" aria-pressed="${mode === 'pair'}" onclick="setMatchMode('pair')">模式 1：好朋友牽手配對 (6 組)</button>
+              <button type="button" class="chip-btn" aria-pressed="${mode === 'race'}" onclick="setMatchMode('race')">模式 2：雙隊搶拍好朋友 (5 分制)</button>
+            </div>
+            <button type="button" class="btn btn-soft" onclick="resetMatchSubgame()">
+              <i data-lucide="shuffle" aria-hidden="true"></i>
+              <span>換一組新題目</span>
+            </button>
+          </div>
+          ${mode === `pair` ? renderMatchPairBoard() : renderRaceBoard()}
+        </div>
+      `;
+    }
+
+    function renderMatchPairBoard() {
+      if (matchPairs.length === 0) initMatchGame();
+      const allSolved = matchSolved.length >= matchPairs.length;
+
+      const leftHtml = matchWordOrder.map(w => {
+        const solved = matchSolved.includes(w.id);
+        const sel = matchSelectedWord === w.id;
+        return `
+          <button type="button" class="choice-card ${solved ? 'is-correct' : sel ? 'is-selected' : ''}" style="flex-direction:row; justify-content:space-between; min-height:56px;" ${solved ? 'disabled' : ''} onclick="pickMatchWord('${w.id}')">
+            <span style="font-size:1.125rem;">${solved ? '✓ ' : ''}${w.truku}</span>
+            <span class="badge badge-grape">${solved ? w.zh : '🔊 聽詞配對'}</span>
+          </button>
+        `;
+      }).join(``);
+
+      const rightHtml = matchPicOrder.map(w => {
+        const solved = matchSolved.includes(w.id);
+        const sel = matchSelectedPic === w.id;
+        return `
+          <button type="button" class="choice-card ${solved ? 'is-correct' : sel ? 'is-selected' : ''}" style="min-height:84px; flex-direction:row; justify-content:flex-start; padding:var(--space-sm) var(--space-md);" ${solved ? 'disabled' : ''} onclick="pickMatchPic('${w.id}')">
+            ${getIllustrationSvg(w.id, 62)}
+            <span>${solved ? '✓ ' + w.truku + '（' + w.zh + '）' : '找我的好朋友'}</span>
+          </button>
+        `;
+      }).join(``);
+
+      return `
+        <div>
+          <p style="margin:0 0 var(--space-md) 0;">先點左邊一個「太魯閣語單詞」（會同時播音），再點右邊對應的「圖卡好朋友」讓他們手牽手！（已配對：${matchSolved.length} / 6）</p>
+          ${allSolved ? `
+            <div class="feedback-box is-positive" style="margin-bottom:var(--space-md);">
+              <span class="feedback-symbol" aria-hidden="true">✓</span>
+              <div>
+                <div>太棒了！6 對好朋友全部手牽手成功！請全組一起大聲覆誦一次這 6 個單詞！</div>
+                <button type="button" class="btn btn-primary" style="margin-top:var(--space-sm);" onclick="resetMatchSubgame()">再玩一輪新單詞</button>
+              </div>
+            </div>
+          ` : ``}
+          <div class="match-columns">
+            <div class="match-list" aria-label="太魯閣語單詞卡">${leftHtml}</div>
+            <div class="match-list" aria-label="單詞圖卡">${rightHtml}</div>
+          </div>
+          ${matchFeedback ? `
+            <div class="feedback-box ${matchFeedback.ok ? 'is-positive' : 'is-error'}">
+              <span class="feedback-symbol" aria-hidden="true">${matchFeedback.ok ? '✓' : '✕'}</span>
+              <span>${matchFeedback.msg}</span>
+            </div>
+          ` : ``}
+        </div>
+      `;
+    }
+
+    function renderRaceBoard() {
+      if (!raceRoundTarget) initRaceRound();
+      const sA = appState.station3.raceScoreA;
+      const sB = appState.station3.raceScoreB;
+      const winner = sA >= 5 ? `藍隊小勇士` : sB >= 5 ? `粉隊小勇士` : null;
+
+      if (winner) {
+        return `
+          <div style="text-align:center; padding:var(--space-lg);">
+            <span class="badge badge-positive">🏆 搶拍冠軍出爐！</span>
+            <h3 class="section-title" style="margin-top:var(--space-sm);">恭喜「${winner}」先奪下 5 分！</h3>
+            <p class="section-desc" style="margin:0 auto var(--space-md) auto;">藍隊 ${sA} 分 vs 粉隊 ${sB} 分・請兩隊互相擊掌並說：「Mhuway su balay!」</p>
+            <button type="button" class="btn btn-primary" onclick="resetMatchSubgame()">再來一場對決！</button>
+          </div>
+        `;
+      }
+
+      const buildTeamOpts = (opts, team) => opts.map(w => `
+        <button type="button" class="choice-card" style="min-height:110px;" onclick="tapRaceOption('${team}', '${w.id}')">
+          ${getIllustrationSvg(w.id, 78)}
+          <span>拍我！</span>
+        </button>
+      `).join(``);
+
+      return `
+        <div>
+          <div style="text-align:center; margin-bottom:var(--space-md);">
+            <p style="margin:0 0 var(--space-sm) 0; font-weight:700;">3–4 人分成兩隊，聽完發音後比一比哪一隊先拍對好朋友圖卡！</p>
+            <div style="display:flex; justify-content:center; gap:var(--space-sm); flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" onclick="speakWordById('${raceRoundTarget.id}', false)">
+                <i data-lucide="volume-2" aria-hidden="true"></i>
+                <span>🔊 播放搶拍目標單詞</span>
+              </button>
+              <button type="button" class="btn btn-soft" onclick="speakWordById('${raceRoundTarget.id}', true)">
+                <span>🐢 慢速提示</span>
+              </button>
+            </div>
+            ${appState.leaderHintMode ? `<p style="margin:var(--space-xs) 0 0 0; font-size:var(--label-size); color:var(--secondary);">小老師裁判題目：<strong>${raceRoundTarget.truku}</strong>（${raceRoundTarget.phonetic}）</p>` : ``}
+          </div>
+
+          ${raceFeedback ? `
+            <div class="feedback-box ${raceFeedback.ok ? 'is-positive' : 'is-error'}" style="margin-bottom:var(--space-md);">
+              <span class="feedback-symbol" aria-hidden="true">${raceFeedback.ok ? '✓' : '✕'}</span>
+              <span>${raceFeedback.msg}</span>
+            </div>
+          ` : ``}
+
+          <div class="race-board">
+            <div class="race-team team-a">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong>藍隊小勇士</strong>
+                <span class="badge badge-sky">得分：${sA} / 5</span>
+              </div>
+              <div class="picture-grid-4" style="grid-template-columns:repeat(3, minmax(0, 1fr));">
+                ${buildTeamOpts(raceOptionsA, `A`)}
+              </div>
+            </div>
+            <div class="race-team team-b">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong>粉隊小勇士</strong>
+                <span class="badge">得分：${sB} / 5</span>
+              </div>
+              <div class="picture-grid-4" style="grid-template-columns:repeat(3, minmax(0, 1fr));">
+                ${buildTeamOpts(raceOptionsB, `B`)}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function switchGame(game) {
+      appState.station3.activeGame = game;
+      if (game === `simon` && (!simonItems || !simonItems.target)) initSimonRound(false);
+      if (game === `match` && matchPairs.length === 0) initMatchGame();
+      saveState();
+      renderCurrentStation();
+    }
+
+    function restartSimon() {
+      initSimonRound(true);
+      saveState();
+      renderCurrentStation();
+      speakWordById(simonItems.target.id, false);
+    }
+
+    function pickSimonOption(wordId) {
+      if (!simonItems || !simonItems.target) return;
+      if (simonFeedback && simonFeedback.ok) return;
+      simonSelected = wordId;
+      if (wordId === simonItems.target.id) {
+        appState.station3.simonScore += 1;
+        playChime(`correct`);
+        simonFeedback = {
+          ok: true,
+          msg: `✓ 答對了！這就是「${simonItems.target.truku}（${simonItems.target.zh}）」！`
+        };
+      } else {
+        playChime(`wrong`);
+        simonFeedback = {
+          ok: false,
+          msg: `✕ 還差一點點！再點一次「🔊 聽指令」，找找看不同的圖卡！`
+        };
+      }
+      saveState();
+      renderCurrentStation();
+    }
+
+    function nextSimonRound() {
+      if (appState.station3.simonRound < 5) {
+        appState.station3.simonRound += 1;
+        initSimonRound(false);
+        saveState();
+        renderCurrentStation();
+        speakWordById(simonItems.target.id, false);
+      } else {
+        appState.station3.simonDone = true;
+        playChime(`celebrate`);
+        updateProgressSummary();
+        saveState();
+        renderCurrentStation();
+      }
+    }
+
+    function setMatchMode(mode) {
+      appState.station3.matchMode = mode;
+      if (mode === `pair` && matchPairs.length === 0) initMatchGame();
+      if (mode === `race` && !raceRoundTarget) initRaceRound();
+      saveState();
+      renderCurrentStation();
+    }
+
+    function resetMatchSubgame() {
+      if (appState.station3.matchMode === `race`) {
+        appState.station3.raceScoreA = 0;
+        appState.station3.raceScoreB = 0;
+        appState.station3.raceDone = false;
+        initRaceRound();
+      } else {
+        initMatchGame();
+      }
+      saveState();
+      renderCurrentStation();
+    }
+
+    function pickMatchWord(wordId) {
+      matchSelectedWord = wordId;
+      speakWordById(wordId, false);
+      checkMatchPair();
+    }
+
+    function pickMatchPic(wordId) {
+      matchSelectedPic = wordId;
+      checkMatchPair();
+    }
+
+    function checkMatchPair() {
+      if (matchSelectedWord && matchSelectedPic) {
+        if (matchSelectedWord === matchSelectedPic) {
+          const w = WORDS.find(item => item.id === matchSelectedWord);
+          matchSolved.push(matchSelectedWord);
+          playChime(`correct`);
+          matchFeedback = {
+            ok: true,
+            msg: `✓ 好朋友牽手成功！請全組一起大聲念出：「${w.truku}（${w.zh}）」！`
+          };
+          matchSelectedWord = null;
+          matchSelectedPic = null;
+          if (matchSolved.length >= matchPairs.length) {
+            appState.station3.matchDoneCount += 1;
+            playChime(`celebrate`);
+            updateProgressSummary();
+            saveState();
+          }
+        } else {
+          playChime(`wrong`);
+          matchFeedback = {
+            ok: false,
+            msg: `✕ 還不是好朋友喔！請再聽一次單詞發音，換一張圖卡試試看。`
+          };
+          matchSelectedWord = null;
+          matchSelectedPic = null;
+        }
+      }
+      renderCurrentStation();
+    }
+
+    function tapRaceOption(team, wordId) {
+      if (!raceRoundTarget) return;
+      const teamName = team === `A` ? `藍隊小勇士` : `粉隊小勇士`;
+      if (wordId === raceRoundTarget.id) {
+        if (team === `A`) appState.station3.raceScoreA += 1;
+        else appState.station3.raceScoreB += 1;
+
+        playChime(`correct`);
+        const w = raceRoundTarget;
+        if (appState.station3.raceScoreA >= 5 || appState.station3.raceScoreB >= 5) {
+          appState.station3.raceDone = true;
+          playChime(`celebrate`);
+          updateProgressSummary();
+        } else {
+          initRaceRound();
+          raceFeedback = {
+            ok: true,
+            msg: `✓ ${teamName} 搶拍成功！答案是「${w.truku}（${w.zh}）」！已切換下一題，請點擊上方「播放搶拍目標單詞」！`
+          };
+        }
+        saveState();
+      } else {
+        playChime(`wrong`);
+        raceFeedback = {
+          ok: false,
+          msg: `✕ ${teamName} 拍錯囉！再仔細聽一次發音試試看！`
+        };
+      }
+      renderCurrentStation();
+    }
+
+    // =========================================================================
+    // 9. STATION 4: 「圈圈看」無文字提示聽音辨詞測驗（8 題 + 2 加分題 + 錯題重試）
+    // =========================================================================
+    function renderStation4() {
+      const st4 = appState.station4;
+
+      if (st4.retryMode) {
+        return renderQuizRetry();
+      }
+      if (st4.submitted) {
+        return renderQuizSummary();
+      }
+
+      // Steps 0..7 are the 8 listening items (STRICTLY NO TEXT HINTS!)
+      // Steps 8..9 are the 2 scenario bonus items
+      const step = st4.stepIndex;
+      if (step < QUIZ_LISTENING_ITEMS.length) {
+        const q = QUIZ_LISTENING_ITEMS[step];
+        const targetWord = WORDS.find(w => w.id === q.targetId);
+        // Deterministic option order per question ID so options don't jump
+        const rawPool = [q.targetId, ...q.distractors];
+        const orderedIds = rawPool.slice().sort((a, b) => ((a + q.id).localeCompare(b + q.id)));
+        const chosenId = st4.answers[q.id];
+        const isAnswered = Boolean(chosenId);
+
+        const picOptionsHtml = orderedIds.map((wid, idx) => {
+          const w = WORDS.find(item => item.id === wid);
+          let cls = `quiz-pic-btn`;
+          if (chosenId === wid) cls += ` is-circled`;
+          if (isAnswered) {
+            if (wid === q.targetId) cls += ` is-correct`;
+            else if (wid === chosenId) cls += ` is-wrong`;
+          }
+          // Notice: ZERO text labels inside options before answering!
+          return `
+            <button type="button" class="${cls}" ${isAnswered ? 'disabled' : ''} aria-label="選項 ${idx + 1}：${w.alt}" onclick="answerListeningQuiz('${q.id}', '${wid}')">
+              ${chosenId === wid ? `<span class="circle-ring" aria-hidden="true"></span>` : ``}
+              ${getIllustrationSvg(wid, 118, w.alt)}
+              ${isAnswered ? `<span class="badge ${wid === q.targetId ? 'badge-positive' : 'badge-error'}">${wid === q.targetId ? '✓ ' : (wid === chosenId ? '✕ ' : '')}${w.truku}（${w.zh}）</span>` : `<span class="sr-only">選項 ${idx + 1}</span>`}
+            </button>
+          `;
+        }).join(``);
+
+        let feedbackHtml = ``;
+        if (isAnswered) {
+          const ok = chosenId === q.targetId;
+          feedbackHtml = `
+            <div class="feedback-box ${ok ? 'is-positive' : 'is-error'}">
+              <span class="feedback-symbol" aria-hidden="true">${ok ? '✓' : '✕'}</span>
+              <div style="flex:1;">
+                <div>${ok ? `圈對了！這題是「${targetWord.truku}（${targetWord.zh}）」。` : `再聽一次！這題正確答案是「${targetWord.truku}（${targetWord.zh}）」。`}</div>
+                <div style="margin-top:var(--space-sm); display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+                  <button type="button" class="btn btn-soft" onclick="speakWordById('${targetWord.id}', false)">
+                    <i data-lucide="volume-2" aria-hidden="true"></i>
+                    <span>再聽一次正確讀音</span>
+                  </button>
+                  <button type="button" class="btn btn-primary" onclick="nextQuizStep()">
+                    <span>${step < QUIZ_LISTENING_ITEMS.length - 1 ? '下一題圈圈看' : '進入情境配對加分題'}</span>
+                    <i data-lucide="arrow-right" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <section aria-labelledby="s4-title">
+            <div class="section-header">
+              <div>
+                <span class="badge">站點 4・無文字提示聽音辨詞</span>
+                <h2 id="s4-title" class="section-title">「圈圈看」聽音辨詞測驗（第 ${step + 1} / 8 題）</h2>
+                <p class="section-desc">本測驗不顯示單詞文字提示！請仔細聽題目語音，選出對應的正確圖片把它圈起來。</p>
+              </div>
+            </div>
+
+            <div class="card quiz-stage">
+              <div class="audio-prompt-panel">
+                <span class="badge badge-grape">第 ${step + 1} 題（共 8 題＋2 題加分題）</span>
+                <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap; justify-content:center;">
+                  <button type="button" class="btn btn-primary" style="min-height:56px; padding:var(--space-md) var(--space-xl);" onclick="speakWordById('${q.targetId}', false)">
+                    <i data-lucide="volume-2" aria-hidden="true"></i>
+                    <span>🔊 播放第 ${step + 1} 題語音</span>
+                  </button>
+                  <button type="button" class="btn btn-soft" style="min-height:56px;" onclick="speakWordById('${q.targetId}', true)">
+                    <span>🐢 慢速播放</span>
+                  </button>
+                </div>
+                <p style="margin:0; font-size:var(--label-size); color:var(--on-surface-variant);">小提醒：可重複點擊播放按鈕，聽清楚後再點選下方圖片圈起來！</p>
+                ${appState.leaderHintMode ? `
+                  <p style="margin:0; font-size:var(--label-size); color:var(--secondary);">小老師悄悄念（請遮住勿讓作答組員看到）：<strong>${targetWord.truku}</strong>（${targetWord.phonetic}）</p>
+                ` : ``}
+              </div>
+
+              <div class="picture-grid-4">
+                ${picOptionsHtml}
+              </div>
+
+              ${feedbackHtml}
+            </div>
+
+            ${renderPager(3, 5, `前往完成頁：學習成果與自評`)}
+          </section>
+        `;
+      }
+
+      // Bonus Questions (Steps 8 and 9)
+      const bIdx = step - QUIZ_LISTENING_ITEMS.length;
+      const bq = QUIZ_BONUS_ITEMS[bIdx];
+      const chosenBonus = st4.bonusAnswers[bq.id];
+      const bonusAnswered = Boolean(chosenBonus);
+
+      const bonusOptsHtml = bq.options.map(wid => {
+        const w = WORDS.find(item => item.id === wid);
+        let cls = `quiz-pic-btn`;
+        if (chosenBonus === wid) cls += ` is-circled`;
+        if (bonusAnswered) {
+          if (wid === bq.targetId) cls += ` is-correct`;
+          else if (wid === chosenBonus) cls += ` is-wrong`;
+        }
+        return `
+          <button type="button" class="${cls}" ${bonusAnswered ? 'disabled' : ''} onclick="answerBonusQuiz('${bq.id}', '${wid}')">
+            ${chosenBonus === wid ? `<span class="circle-ring" aria-hidden="true"></span>` : ``}
+            ${getIllustrationSvg(wid, 110, w.alt)}
+            <span class="badge ${bonusAnswered ? (wid === bq.targetId ? 'badge-positive' : 'badge-grape') : 'badge-grape'}">${bonusAnswered ? w.truku + '（' + w.zh + '）' : w.zh}</span>
+          </button>
+        `;
+      }).join(``);
+
+      return `
+        <section aria-labelledby="s4-title">
+          <div class="section-header">
+            <div>
+              <span class="badge badge-grape">🌟 情境配對加分題</span>
+              <h2 id="s4-title" class="section-title">${bq.title}（加分 ${bIdx + 1} / 2）</h2>
+              <p class="section-desc">結合生活小劇場的情境，幫夥伴選出最適合的回應圖卡吧！</p>
+            </div>
+          </div>
+
+          <div class="card card-sky quiz-stage">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:var(--space-md);">
+              <p style="font-size:1.1875rem; font-weight:700; margin:0; max-width:60ch;">${bq.promptText}</p>
+              <button type="button" class="btn btn-primary" onclick="speakTruku('${bq.audioTruku}', '${bq.audioPhonetic}', false)">
+                <i data-lucide="volume-2" aria-hidden="true"></i>
+                <span>🔊 聽情境句</span>
+              </button>
+            </div>
+
+            <div class="picture-grid-4">
+              ${bonusOptsHtml}
+            </div>
+
+            ${bonusAnswered ? `
+              <div class="feedback-box ${chosenBonus === bq.targetId ? 'is-positive' : 'is-error'}">
+                <span class="feedback-symbol" aria-hidden="true">${chosenBonus === bq.targetId ? '✓' : '✕'}</span>
+                <div style="flex:1;">
+                  <div>${chosenBonus === bq.targetId ? '✓ 加分成功！' : '✕ 加油！'}${bq.explanation}</div>
+                  <div style="margin-top:var(--space-sm);">
+                    <button type="button" class="btn btn-primary" onclick="nextQuizStep()">
+                      <span>${bIdx < QUIZ_BONUS_ITEMS.length - 1 ? '下一題加分題' : '查看測驗結果與錯題檢視'}</span>
+                      <i data-lucide="arrow-right" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ` : ``}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderQuizSummary() {
+      const qs = computeQuizScore();
+      const wrongList = appState.station4.wrongIds || [];
+      const wrongWordsHtml = wrongList.map(qid => {
+        const q = QUIZ_LISTENING_ITEMS.find(item => item.id === qid);
+        if (!q) return ``;
+        const w = WORDS.find(item => item.id === q.targetId);
+        return `
+          <div class="card" style="display:flex; align-items:center; justify-content:space-between; gap:var(--space-md); flex-wrap:wrap;">
+            <div style="display:flex; align-items:center; gap:var(--space-md);">
+              ${getIllustrationSvg(w.id, 72)}
+              <div>
+                <strong style="font-size:1.25rem;">${w.truku}</strong>
+                <div style="color:var(--on-surface-variant);">中文意思：${w.zh}・音節：${w.syllables}</div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="speakWordById('${w.id}', false)">
+              <i data-lucide="volume-2" aria-hidden="true"></i>
+              <span>聽發音</span>
+            </button>
+          </div>
+        `;
+      }).join(``);
+
+      return `
+        <section aria-labelledby="s4-res-title">
+          <div class="section-header">
+            <div>
+              <span class="badge badge-positive">✓ 圈圈看測驗完成</span>
+              <h2 id="s4-res-title" class="section-title">測驗成績報告</h2>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; gap:var(--space-lg); align-items:center; justify-content:space-between;">
+              <div>
+                <div class="badge badge-grape">聽音辨詞表現</div>
+                <p style="font-size:2rem; font-weight:900; margin:var(--space-xs) 0; color:var(--primary);">
+                  8 題答對 ${qs.correct} 題 ＋ 情境加分 ${qs.bonus} 題
+                </p>
+                <p style="margin:0; color:var(--on-surface-variant);">
+                  ${wrongList.length === 0 ? '🎉 太厲害了！全部 8 題聽音辨詞一次過關！' : `有 ${wrongList.length} 題可以透過下方的「錯題重試」再挑戰一次！`}
+                </p>
+              </div>
+              <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+                ${wrongList.length > 0 ? `
+                  <button type="button" class="btn btn-primary" onclick="startQuizRetry()">
+                    <i data-lucide="refresh-cw" aria-hidden="true"></i>
+                    <span>🔄 只練習錯題（${wrongList.length} 題）</span>
+                  </button>
+                ` : ``}
+                <button type="button" class="btn btn-soft" onclick="restartFullQuiz()">
+                  <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+                  <span>重新測驗全部題目</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          ${wrongList.length > 0 ? `
+            <div style="margin-top:var(--space-lg); display:grid; gap:var(--space-md);">
+              <h3 class="section-title" style="font-size:var(--subhead-size);">需要複習的錯題清單</h3>
+              ${wrongWordsHtml}
+            </div>
+          ` : ``}
+
+          ${renderPager(3, 5, `前往完成頁：查看評量規準與自評`)}
+        </section>
+      `;
+    }
+
+    function renderQuizRetry() {
+      const st4 = appState.station4;
+      const qid = st4.retryQueue[st4.retryStep];
+      const q = QUIZ_LISTENING_ITEMS.find(item => item.id === qid);
+      if (!q) {
+        st4.retryMode = false;
+        saveState();
+        return renderQuizSummary();
+      }
+      const targetWord = WORDS.find(w => w.id === q.targetId);
+      const rawPool = [q.targetId, ...q.distractors];
+      const orderedIds = rawPool.slice().sort((a, b) => ((a + q.id).localeCompare(b + q.id)));
+      const chosenId = st4.retryAnswers[q.id];
+      const isAnswered = Boolean(chosenId);
+
+      const optsHtml = orderedIds.map((wid, idx) => {
+        const w = WORDS.find(item => item.id === wid);
+        let cls = `quiz-pic-btn`;
+        if (chosenId === wid) cls += ` is-circled`;
+        if (isAnswered) {
+          if (wid === q.targetId) cls += ` is-correct`;
+          else if (wid === chosenId) cls += ` is-wrong`;
+        }
+        return `
+          <button type="button" class="${cls}" ${isAnswered ? 'disabled' : ''} aria-label="重試選項 ${idx + 1}：${w.alt}" onclick="answerRetryQuiz('${q.id}', '${wid}')">
+            ${chosenId === wid ? `<span class="circle-ring" aria-hidden="true"></span>` : ``}
+            ${getIllustrationSvg(wid, 118, w.alt)}
+            ${isAnswered ? `<span class="badge ${wid === q.targetId ? 'badge-positive' : 'badge-error'}">${wid === q.targetId ? '✓ ' : (wid === chosenId ? '✕ ' : '')}${w.truku}（${w.zh}）</span>` : ``}
+          </button>
+        `;
+      }).join(``);
+
+      return `
+        <section aria-labelledby="s4-retry-title">
+          <div class="section-header">
+            <div>
+              <span class="badge badge-grape">🔄 錯題重試模式</span>
+              <h2 id="s4-retry-title" class="section-title">錯題訂正第 ${st4.retryStep + 1} / ${st4.retryQueue.length} 題</h2>
+              <p class="section-desc">重新聽一次語音，把正確的圖片圈起來！</p>
+            </div>
+          </div>
+
+          <div class="card quiz-stage">
+            <div class="audio-prompt-panel">
+              <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap; justify-content:center;">
+                <button type="button" class="btn btn-primary" onclick="speakWordById('${q.targetId}', false)">
+                  <i data-lucide="volume-2" aria-hidden="true"></i>
+                  <span>🔊 播放題目語音</span>
+                </button>
+                <button type="button" class="btn btn-soft" onclick="speakWordById('${q.targetId}', true)">
+                  <span>🐢 慢速播放</span>
+                </button>
+              </div>
+              ${appState.leaderHintMode ? `<p style="margin:0; font-size:var(--label-size); color:var(--secondary);">小老師提示：<strong>${targetWord.truku}</strong>（${targetWord.phonetic}）</p>` : ``}
+            </div>
+
+            <div class="picture-grid-4">${optsHtml}</div>
+
+            ${isAnswered ? `
+              <div class="feedback-box ${chosenId === q.targetId ? 'is-positive' : 'is-error'}">
+                <span class="feedback-symbol" aria-hidden="true">${chosenId === q.targetId ? '✓' : '✕'}</span>
+                <div style="flex:1;">
+                  <div>${chosenId === q.targetId ? `✓ 訂正成功！這就是「${targetWord.truku}（${targetWord.zh}）」！` : `✕ 再記一下喔，這是「${targetWord.truku}（${targetWord.zh}）」。`}</div>
+                  <div style="margin-top:var(--space-sm);">
+                    <button type="button" class="btn btn-primary" onclick="nextRetryStep()">
+                      <span>${st4.retryStep < st4.retryQueue.length - 1 ? '下一題錯題' : '完成錯題重試'}</span>
+                      <i data-lucide="arrow-right" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ` : ``}
+          </div>
+        </section>
+      `;
+    }
+
+    function answerListeningQuiz(qid, wid) {
+      const q = QUIZ_LISTENING_ITEMS.find(item => item.id === qid);
+      if (!q) return;
+      appState.station4.answers[qid] = wid;
+      playChime(wid === q.targetId ? `correct` : `wrong`);
+      saveState();
+      renderCurrentStation();
+    }
+
+    function answerBonusQuiz(bid, wid) {
+      const bq = QUIZ_BONUS_ITEMS.find(item => item.id === bid);
+      if (!bq) return;
+      appState.station4.bonusAnswers[bid] = wid;
+      playChime(wid === bq.targetId ? `correct` : `wrong`);
+      saveState();
+      renderCurrentStation();
+    }
+
+    function nextQuizStep() {
+      const st4 = appState.station4;
+      const totalSteps = QUIZ_LISTENING_ITEMS.length + QUIZ_BONUS_ITEMS.length;
+      if (st4.stepIndex < totalSteps - 1) {
+        st4.stepIndex += 1;
+        saveState();
+        renderCurrentStation();
+        if (st4.stepIndex < QUIZ_LISTENING_ITEMS.length) {
+          speakWordById(QUIZ_LISTENING_ITEMS[st4.stepIndex].targetId, false);
+        }
+      } else {
+        st4.submitted = true;
+        st4.wrongIds = QUIZ_LISTENING_ITEMS
+          .filter(q => st4.answers[q.id] !== q.targetId)
+          .map(q => q.id);
+        playChime(`celebrate`);
+        updateProgressSummary();
+        saveState();
+        renderCurrentStation();
+      }
+    }
+
+    function startQuizRetry() {
+      const st4 = appState.station4;
+      st4.retryQueue = st4.wrongIds.slice();
+      st4.retryStep = 0;
+      st4.retryAnswers = {};
+      st4.retryMode = true;
+      saveState();
+      renderCurrentStation();
+      const firstQ = QUIZ_LISTENING_ITEMS.find(item => item.id === st4.retryQueue[0]);
+      if (firstQ) speakWordById(firstQ.targetId, false);
+    }
+
+    function answerRetryQuiz(qid, wid) {
+      const q = QUIZ_LISTENING_ITEMS.find(item => item.id === qid);
+      if (!q) return;
+      appState.station4.retryAnswers[qid] = wid;
+      if (wid === q.targetId) {
+        appState.station4.answers[qid] = wid;
+      }
+      playChime(wid === q.targetId ? `correct` : `wrong`);
+      saveState();
+      renderCurrentStation();
+    }
+
+    function nextRetryStep() {
+      const st4 = appState.station4;
+      if (st4.retryStep < st4.retryQueue.length - 1) {
+        st4.retryStep += 1;
+        saveState();
+        renderCurrentStation();
+        const nextQ = QUIZ_LISTENING_ITEMS.find(item => item.id === st4.retryQueue[st4.retryStep]);
+        if (nextQ) speakWordById(nextQ.targetId, false);
+      } else {
+        st4.retryMode = false;
+        st4.wrongIds = QUIZ_LISTENING_ITEMS
+          .filter(q => st4.answers[q.id] !== q.targetId)
+          .map(q => q.id);
+        playChime(`celebrate`);
+        updateProgressSummary();
+        saveState();
+        renderCurrentStation();
+      }
+    }
+
+    function restartFullQuiz() {
+      appState.station4 = {
+        stepIndex: 0,
+        answers: {},
+        bonusAnswers: {},
+        submitted: false,
+        wrongIds: [],
+        retryMode: false,
+        retryQueue: [],
+        retryStep: 0,
+        retryAnswers: {}
+      };
+      updateProgressSummary();
+      saveState();
+      renderCurrentStation();
+      speakWordById(QUIZ_LISTENING_ITEMS[0].targetId, false);
+    }
+
+    // =========================================================================
+    // 10. STATION 5: 完成頁（評量規準分級＋3 題學生自評）
+    // =========================================================================
+    function renderStation5() {
+      const qs = computeQuizScore();
+      const wordsDone = appState.exploredWords.length;
+      const doneStations = [1, 2, 3, 4].filter(computeStationDone).length;
+
+      // Determine rubric tier (1: 萌芽探索家, 2: 部落小達人, 3: Alang 文化小勇士)
+      let currentTier = 1;
+      if (appState.station4.submitted && qs.correct >= 7 && wordsDone >= 10 && doneStations >= 3) {
+        currentTier = 3;
+      } else if (wordsDone >= 6 || (appState.station4.submitted && qs.correct >= 5) || doneStations >= 2) {
+        currentTier = 2;
+      }
+
+      const selfCheckedCount = appState.selfCheck.filter(Boolean).length;
+      const selfCheckHtml = SELF_CHECK_ITEMS.map((text, idx) => {
+        const checked = Boolean(appState.selfCheck[idx]);
+        return `
+          <button type="button" class="self-check-item" role="checkbox" aria-checked="${checked}" onclick="toggleSelfCheck(${idx})">
+            <span class="check-box-visual" aria-hidden="true">${checked ? '✓' : ''}</span>
+            <span>第 ${idx + 1} 題：${text}</span>
+          </button>
+        `;
+      }).join(``);
+
+      return `
+        <section aria-labelledby="s5-title">
+          <div class="section-header">
+            <div>
+              <span class="badge badge-positive">任務完成頁・學習總結</span>
+              <h2 id="s5-title" class="section-title">學習成果、評量規準與小組自評</h2>
+              <p class="section-desc">恭喜完成今日 80 分鐘太魯閣語探索之旅！請和組員一起檢視學習成果並勾選 3 題學生自評（完全不記名、不蒐集個人資料）。</p>
+            </div>
+          </div>
+
+          <div class="card-grid" style="margin-bottom:var(--space-lg);">
+            <div class="card">
+              <span class="badge badge-grape">尋寶進度</span>
+              <p style="font-size:2rem; font-weight:900; margin:var(--space-sm) 0 0 0; color:var(--primary);">${wordsDone} / 12 詞</p>
+              <p style="margin:0; color:var(--on-surface-variant);">太魯閣語生活單詞圖鑑收集</p>
+            </div>
+            <div class="card">
+              <span class="badge badge-sky">圈圈看聽音辨詞</span>
+              <p style="font-size:2rem; font-weight:900; margin:var(--space-sm) 0 0 0; color:var(--secondary);">${appState.station4.submitted ? `${qs.correct} / 8 題` : '尚未完成'}</p>
+              <p style="margin:0; color:var(--on-surface-variant);">情境配對加分：${qs.bonus} / 2 題</p>
+            </div>
+            <div class="card">
+              <span class="badge badge-positive">目前探索等級</span>
+              <p style="font-size:1.5rem; font-weight:900; margin:var(--space-sm) 0 0 0; color:var(--positive);">
+                ${currentTier === 3 ? '🌟 Alang 文化小勇士' : currentTier === 2 ? '🌿 部落小達人' : '🌱 萌芽探索家'}
+              </p>
+              <p style="margin:0; color:var(--on-surface-variant);">已完成 ${doneStations} / 4 個學習站點</p>
+            </div>
+          </div>
+
+          <!-- Assessment Rubric Table -->
+          <div class="card card-sky" style="margin-bottom:var(--space-lg);">
+            <h3 class="section-title" style="font-size:var(--subhead-size); margin-bottom:var(--space-md);">學習評量規準分級表</h3>
+            <table class="rubric-table">
+              <thead>
+                <tr>
+                  <th>評量等級</th>
+                  <th>聽音辨詞表現（12 個生活單詞）</th>
+                  <th>生活會話與小組合作表現</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="rubric-row ${currentTier === 1 ? 'is-current' : ''}">
+                  <td>🌱 萌芽探索家 ${currentTier === 1 ? '<br><span class="badge badge-positive">✓ 目前所在等級</span>' : ''}</td>
+                  <td>能聽懂並指認 1–5 個生活單詞，能在提示下完成圖卡配對。</td>
+                  <td>願意專心聆聽組員與老師念讀，嘗試跟著說出 Krbuan 或 Mhuway su balay!。</td>
+                </tr>
+                <tr class="rubric-row ${currentTier === 2 ? 'is-current' : ''}">
+                  <td>🌿 部落小達人 ${currentTier === 2 ? '<br><span class="badge badge-positive">✓ 目前所在等級</span>' : ''}</td>
+                  <td>能聽懂並正確圈出 6–9 個生活單詞，分辨食物、人物或身體部位。</td>
+                  <td>能搭配摸肚子、伸懶腰或擦汗動作，與同學完成問答互動並樂於參與遊戲。</td>
+                </tr>
+                <tr class="rubric-row ${currentTier === 3 ? 'is-current' : ''}">
+                  <td>🌟 Alang 文化小勇士 ${currentTier === 3 ? '<br><span class="badge badge-positive">✓ 目前所在等級</span>' : ''}</td>
+                  <td>能熟練聽音辨識 10–12 個生活單詞，並完成情境加分題或將錯題全部訂正！</td>
+                  <td>能自信自然地用太魯閣語問候、表達需求與道謝，並主動協助小組夥伴一起開口說！</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- 3-Item Student Self-Check -->
+          <div class="card card-grape">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-md);">
+              <div>
+                <span class="badge">學生自評勾選（3 題）</span>
+                <h3 class="section-title" style="font-size:var(--subhead-size); margin-top:var(--space-xs);">今天我的太魯閣語學習表現</h3>
+              </div>
+              <span class="badge badge-positive">已勾選 ${selfCheckedCount} / 3 題</span>
+            </div>
+
+            <div class="self-check-list" role="group" aria-label="學生學習自評清單">
+              ${selfCheckHtml}
+            </div>
+
+            ${selfCheckedCount === 3 ? `
+              <div class="feedback-box is-positive" style="margin-top:var(--space-lg);">
+                <span class="feedback-symbol" aria-hidden="true">✓</span>
+                <div>
+                  <div style="font-size:1.125rem;">🏅 恭喜小組完成全部學習與自評！Mhuway su balay!</div>
+                  <div style="font-weight:500; margin-top:var(--space-xs);">請把今天學到的 Krbuan（早安）和單詞帶回家，和家人分享喔！（本頁面不蒐集任何姓名、班級或座號資料）</div>
+                </div>
+              </div>
+            ` : ``}
+          </div>
+
+          ${renderPager(4, null, ``)}
+        </section>
+      `;
+    }
+
+    function toggleSelfCheck(idx) {
+      appState.selfCheck[idx] = !appState.selfCheck[idx];
+      playChime(appState.selfCheck[idx] ? `correct` : `tap`);
+      updateProgressSummary();
+      saveState();
+      renderCurrentStation();
+    }
+
+    // =========================================================================
+    // 11. GLOBAL WORD REVIEW DRAWER
+    // =========================================================================
+    function openReviewDrawer() {
+      const backdrop = document.getElementById(`review-drawer-backdrop`);
+      if (!backdrop) return;
+      lastFocusedBeforeDrawer = document.activeElement;
+      drawerOpen = true;
+      backdrop.hidden = false;
+
+      const notice = document.getElementById(`drawer-quiz-notice`);
+      if (notice) {
+        notice.hidden = !(appState.currentStation === 4 && !appState.station4.submitted);
+      }
+
+      renderDrawerBody();
+      const closeBtn = document.getElementById(`btn-close-review`);
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeReviewDrawer() {
+      const backdrop = document.getElementById(`review-drawer-backdrop`);
+      if (!backdrop) return;
+      drawerOpen = false;
+      backdrop.hidden = true;
+      if (lastFocusedBeforeDrawer && typeof lastFocusedBeforeDrawer.focus === `function`) {
+        lastFocusedBeforeDrawer.focus();
+      }
+    }
+
+    function handleBackdropClick(e) {
+      if (e.target && e.target.id === `review-drawer-backdrop`) {
+        closeReviewDrawer();
+      }
+    }
+
+    function setDrawerMode(mode) {
+      drawerMode = mode;
+      drawerFlipped = false;
+      document.getElementById(`drawer-mode-flip`).setAttribute(`aria-pressed`, mode === `flip` ? `true` : `false`);
+      document.getElementById(`drawer-mode-list`).setAttribute(`aria-pressed`, mode === `list` ? `true` : `false`);
+      document.getElementById(`drawer-mode-starred`).setAttribute(`aria-pressed`, mode === `starred` ? `true` : `false`);
+      renderDrawerBody();
+    }
+
+    function renderDrawerBody() {
+      const body = document.getElementById(`drawer-body`);
+      if (!body) return;
+
+      if (drawerMode === `flip`) {
+        const w = WORDS[drawerCardIdx] || WORDS[0];
+        const isStar = appState.starredWords.includes(w.id);
+        body.innerHTML = `
+          <div class="flashcard-stage">
+            <span class="badge badge-grape">複習卡 ${drawerCardIdx + 1} / ${WORDS.length}・${w.categoryLabel}</span>
+            ${getIllustrationSvg(w.id, 130)}
+            <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap; justify-content:center;">
+              <button type="button" class="btn btn-primary" onclick="speakWordById('${w.id}', false)">
+                <i data-lucide="volume-2" aria-hidden="true"></i>
+                <span>🔊 聽發音</span>
+              </button>
+              <button type="button" class="btn btn-soft" onclick="speakWordById('${w.id}', true)">
+                <span>🐢 慢速</span>
+              </button>
+            </div>
+            ${drawerFlipped ? `
+              <div style="background:var(--surface-container); padding:var(--space-md); border-radius:var(--rounded); width:100%;">
+                <p style="font-size:1.75rem; font-weight:900; margin:0;">${w.truku}</p>
+                <p style="font-size:1.125rem; font-weight:700; color:var(--secondary); margin:var(--space-xs) 0;">${w.zh}（音節：${w.syllables}）</p>
+                <p style="font-size:var(--label-size); color:var(--on-surface-variant); margin:0;">例句：${w.exampleTruku}（${w.exampleZh}）</p>
+              </div>
+            ` : `
+              <p style="margin:0; color:var(--on-surface-variant);">先想想看這張圖的太魯閣語怎麼說，再點下方翻卡看答案！</p>
+            `}
+            <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap; justify-content:center; width:100%;">
+              <button type="button" class="btn btn-secondary" onclick="flipDrawerCard()">
+                <i data-lucide="repeat" aria-hidden="true"></i>
+                <span>${drawerFlipped ? '蓋回提示面' : '翻開看單詞與中文'}</span>
+              </button>
+              <button type="button" class="btn btn-quiet" onclick="toggleStarWord('${w.id}')">
+                <span>${isStar ? '★ 已標記待加強' : '☆ 標記待加強'}</span>
+              </button>
+            </div>
+          </div>
+          <div style="display:flex; justify-content:space-between; gap:var(--space-sm);">
+            <button type="button" class="btn btn-soft" onclick="stepDrawerCard(-1)">上一張</button>
+            <button type="button" class="btn btn-primary" onclick="stepDrawerCard(1)">下一張</button>
+          </div>
+        `;
+      } else {
+        const list = drawerMode === `starred`
+          ? WORDS.filter(w => appState.starredWords.includes(w.id))
+          : WORDS;
+        if (list.length === 0) {
+          body.innerHTML = `
+            <div class="card">
+              <p style="margin:0; font-weight:700;">目前還沒有標記「☆ 待加強」的單詞！</p>
+              <p style="margin:var(--space-xs) 0 0 0; color:var(--on-surface-variant);">可以在圖鑑或翻卡練習中把想多練習的單詞加上星星標記喔。</p>
+            </div>
+          `;
+        } else {
+          body.innerHTML = `
+            <div style="display:grid; gap:var(--space-sm);">
+              ${list.map(w => `
+                <div class="card" style="padding:var(--space-md); display:flex; align-items:center; justify-content:space-between; gap:var(--space-sm); flex-wrap:wrap;">
+                  <div style="display:flex; align-items:center; gap:var(--space-sm);">
+                    ${getIllustrationSvg(w.id, 56)}
+                    <div>
+                      <strong style="font-size:1.125rem;">${w.truku}</strong>
+                      <div style="font-size:var(--label-size); color:var(--on-surface-variant);">${w.zh}・${w.syllables}</div>
+                    </div>
+                  </div>
+                  <div style="display:flex; gap:var(--space-xs);">
+                    <button type="button" class="btn btn-primary" onclick="speakWordById('${w.id}', false)" aria-label="播放 ${w.truku} 發音">🔊</button>
+                    <button type="button" class="btn btn-quiet" onclick="toggleStarWord('${w.id}')" aria-label="切換 ${w.truku} 標記">${appState.starredWords.includes(w.id) ? '★' : '☆'}</button>
+                  </div>
+                </div>
+              `).join(``)}
+            </div>
+          `;
+        }
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function flipDrawerCard() {
+      drawerFlipped = !drawerFlipped;
+      renderDrawerBody();
+    }
+
+    function stepDrawerCard(delta) {
+      drawerCardIdx = (drawerCardIdx + delta + WORDS.length) % WORDS.length;
+      drawerFlipped = false;
+      renderDrawerBody();
+    }
+
+    // Escape closes drawer; Arrow keys navigate station tabs
+    document.addEventListener(`keydown`, function (e) {
+      if (e.key === `Escape` && drawerOpen) {
+        closeReviewDrawer();
+      }
+      const activeEl = document.activeElement;
+      if (activeEl && activeEl.classList && activeEl.classList.contains(`station-tab`)) {
+        const idx = Number((activeEl.id || ``).replace(`tab-`, ``));
+        if (idx >= 1 && idx <= 5) {
+          let nextIdx = null;
+          if (e.key === `ArrowRight` || e.key === `ArrowDown`) {
+            nextIdx = idx === 5 ? 1 : idx + 1;
+          } else if (e.key === `ArrowLeft` || e.key === `ArrowUp`) {
+            nextIdx = idx === 1 ? 5 : idx - 1;
+          } else if (e.key === `Home`) {
+            nextIdx = 1;
+          } else if (e.key === `End`) {
+            nextIdx = 5;
+          }
+          if (nextIdx !== null) {
+            e.preventDefault();
+            switchStation(nextIdx);
+            const nextTab = document.getElementById(`tab-${nextIdx}`);
+            if (nextTab) nextTab.focus();
+          }
+        }
+      }
+    });
+
+    // =========================================================================
+    // 12. INITIALIZATION
+    // =========================================================================
+    (async function initApp() {
+      await loadState();
+      initSimonRound(false);
+      initMatchGame();
+      initRaceRound();
+      updateHeaderControls();
+      switchStation(appState.currentStation || 1);
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (e) {
+        // Safe standalone preview
+      }
+    })();
+  </script>
+</body>
+</html>
